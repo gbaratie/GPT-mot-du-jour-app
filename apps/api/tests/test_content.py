@@ -55,27 +55,33 @@ def test_repository_content_valid_and_legacy_year_complete():
     assert len(content) == 3
     word, entries = content[0]
     assert word.kind == "word"
-    assert len(entries) == 730
-    assert entries[0]["publication_date"] == date(2025, 1, 1)
-    assert entries[364]["publication_date"] == date(2025, 12, 31)
-    assert entries[365]["publication_date"] == date(2026, 1, 1)
-    assert entries[-1]["publication_date"] == date(2026, 12, 31)
-    assert [e["payload"] for e in entries[365:] if e["publication_date"] >= date(2026, 11, 5)] == [
-        e["payload"] for e in entries[:365] if e["publication_date"] >= date(2025, 11, 5)
-    ]
-    assert content[1][0].kind == "quote"
-    riddle, entries = content[2]
-    assert riddle.slug == "enigme-du-jour"
-    assert riddle.kind == "riddle"
-    assert len(entries) == 365
-    assert entries[0]["publication_date"] == date(2026, 1, 1)
-    assert entries[-1]["publication_date"] == date(2026, 12, 31)
-
-    for _, rows in content:
-        days = {e["publication_date"] for e in rows if e["publication_date"].year == 2026}
+    words = {entry["publication_date"]: entry["payload"] for entry in entries}
+    for year in (2025, 2026):
+        days = {day for day in words if day.year == year}
         assert len(days) == 365
-        assert min(days) == date(2026, 1, 1)
-        assert max(days) == date(2026, 12, 31)
+        assert min(days) == date(year, 1, 1)
+        assert max(days) == date(year, 12, 31)
+
+    # Keep the requested replay through the last published day at editorial cutover.
+    for day, payload in words.items():
+        if date(2026, 11, 5) <= day <= date(2026, 12, 3):
+            assert payload == words[day.replace(year=2025)]
+
+    archived_terms = {
+        payload["term"].casefold() for day, payload in words.items() if day.year == 2025
+    }
+    updated_days = [date(2026, 12, n) for n in range(4, 32)]
+    new_terms = {words[day]["term"].casefold() for day in updated_days}
+    assert len(new_terms) == len(updated_days)
+    assert new_terms.isdisjoint(archived_terms)
+    assert [collection.kind for collection, _ in content] == ["word", "quote", "riddle"]
+
+    january = {date(2027, 1, day) for day in range(1, 32)}
+    for _, rows in content:
+        days = {e["publication_date"] for e in rows}
+        assert {date(2026, 1, 1), date(2026, 12, 31)} <= days
+        assert sum(day.year == 2026 for day in days) == 365
+        assert january <= days
 
 
 @pytest.mark.parametrize(

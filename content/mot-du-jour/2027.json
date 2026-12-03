@@ -1,0 +1,250 @@
+[
+  {
+    "publication_date": "2027-01-01",
+    "payload": {
+      "term": "affable",
+      "definition": "Qui accueille les autres avec une gentillesse simple et rend la conversation facile.",
+      "example": "Affable, la libraire a pris le temps de discuter avec chaque lecteur."
+    }
+  },
+  {
+    "publication_date": "2027-01-02",
+    "payload": {
+      "term": "acquiescer",
+      "definition": "Marquer son accord, par des paroles ou par un geste.",
+      "example": "À la proposition de reporter le départ, il a acquiescé d’un signe de tête."
+    }
+  },
+  {
+    "publication_date": "2027-01-03",
+    "payload": {
+      "term": "anicroche",
+      "definition": "Petit incident ou contretemps qui gêne le déroulement de quelque chose.",
+      "example": "Malgré une anicroche à l’enregistrement, nous avons pris le vol prévu."
+    }
+  },
+  {
+    "publication_date": "2027-01-04",
+    "payload": {
+      "term": "cliquetis",
+      "definition": "Suite de petits bruits secs produits par des objets qui s’entrechoquent.",
+      "example": "On entendait le cliquetis de ses clés dans l’escalier."
+    }
+  },
+  {
+    "publication_date": "2027-01-05",
+    "payload": {
+      "term": "mansuétude",
+      "definition": "Disposition à pardonner ou à ne pas sévir avec toute la rigueur possible.",
+      "example": "Le jury a fait preuve de mansuétude pour une erreur de forme."
+    }
+  },
+  {
+    "publication_date": "2027-01-06",
+    "payload": {
+      "term": "gageure",
+      "definition": "Défi qui paraît très difficile à relever. Dans la prononciation traditionnelle, le u se prononce comme dans « mur ».",
+      "example": "Restaurer ce piano avant le concert tenait de la gageure."
+    }
+  },
+  {
+    "publication_date": "2027-01-07",
+    "payload": {
+      "term": "effervescence",
+      "definition": "Dégagement de bulles dans un liquide ; au figuré, animation intense.",
+      "example": "À l’approche du festival, tout le quartier était en effervescence."
+    }
+  },
+  {
+    "publication_date": "2027-01-08",
+    "payload": {
+      "term": "égayer",
+      "definition": "Rendre plus gai, plus vivant ou plus agréable.",
+      "example": "Quelques fleurs ont suffi à égayer la pièce."
+    }
+  },
+  {
+    "publication_date": "2027-01-09",
+    "payload": {
+      "term": "interstice",
+      "definition": "Petit espace vide entre deux éléments très proches.",
+      "example": "Une graine a germé dans l’interstice entre deux pavés."
+    }
+  },
+  {
+    "publication_date": "2027-01-10",
+    "payload": {
+      "term": "succinct",
+      "definition": "Qui dit l’essentiel en peu de mots.",
+      "example": "Son compte rendu succinct tient en cinq lignes."
+    }
+  },
+  {
+    "publication_date": "2027-01-11",
+    "payload": {
+      "term": "bourrasque",
+      "definition": "Coup de vent soudain et violent.",
+      "example": "Une bourrasque a retourné mon parapluie."
+    }
+  },
+  {
+    "publication_date": "2027-01-12",
+    "payload": {
+      "term": "taiseux",
+      "definition": "Qui parle peu ; ce mot désigne aussi une personne ainsi faite.",
+      "example": "Taiseux en groupe, il raconte volontiers ses voyages en tête-à-tête."
+    }
+  },
+  {
+    "publication_date": "2027-01-13",
+    "payload": {
+      "term": "échafaudage",
+      "definition": "Structure provisoire qui permet de travailler en hauteur, notamment sur un bâtiment.",
+      "example": "Les peintres ont monté un échafaudage devant la façade."
+    }
+  },
+  {
+    "publication_date": "2027-01-14",
+    "payload": {
+      "term": "facétie",
+      "definition": "Plaisanterie ou petit tour joué pour amuser.",
+      "example": "Sa dernière facétie a été de coller des yeux en papier sur toutes les pommes."
+    }
+  },
+  {
+    "publication_date": "2027-01-15",
+    "payload": {
+      "term": "parcimonie",
+      "definition": "Économie dans l’usage d’une ressource, parfois poussée jusqu’à l’excès.",
+      "example": "Ajoute le piment avec parcimonie : une pincée suffit."
+    }
+  },
+  {
+    "publication_date": "2027-01-16",
+    "payload": {
+      "term": "entrelacs",
+      "definition": "Ensemble de lignes, de formes ou d’objets qui s’entrecroisent. Le mot s’écrit avec un s même au singulier.",
+      "example": "Un entrelacs de branches cachait le nid."
+    }
+  },
+  {
+    "publication_date": "2027-01-17",
+    "payload": {
+      "term": "obtempérer",
+      "definition": "Se conformer à un ordre ou à une demande insistante.",
+      "example": "Le conducteur a obtempéré quand on lui a demandé de couper le moteur."
+    }
+  },
+  {
+    "publication_date": "2027-01-18",
+    "payload": {
+      "term": "salutaire",
+      "definition": "Qui préserve d’un danger ou produit un effet bénéfique.",
+      "example": "Cette pause a été salutaire : nous avons repris la discussion plus calmement."
+    }
+  },
+  {
+    "publication_date": "2027-01-19",
+    "payload": {
+      "term": "florilège",
+      "definition": "Recueil de morceaux choisis, par exemple de textes, de chansons ou de bons mots.",
+      "example": "La bibliothèque a publié un florilège de poèmes lus pendant le festival."
+    }
+  },
+  {
+    "publication_date": "2027-01-20",
+    "payload": {
+      "term": "opiniâtre",
+      "definition": "Qui poursuit son but avec une ténacité difficile à ébranler.",
+      "example": "Chercheuse opiniâtre, elle a repris l’expérience jusqu’à comprendre l’écart."
+    }
+  },
+  {
+    "publication_date": "2027-01-21",
+    "payload": {
+      "term": "nonobstant",
+      "definition": "Mot de registre soutenu, fréquent dans les textes juridiques, qui signifie « malgré » lorsqu’il précède un nom.",
+      "example": "Nonobstant ces réserves, le comité a approuvé le projet."
+    }
+  },
+  {
+    "publication_date": "2027-01-22",
+    "payload": {
+      "term": "indicible",
+      "definition": "Qu’on ne peut pas exprimer par des mots.",
+      "example": "En retrouvant son frère, elle a éprouvé une joie indicible."
+    }
+  },
+  {
+    "publication_date": "2027-01-23",
+    "payload": {
+      "term": "dilemme",
+      "definition": "Choix difficile entre deux possibilités qui présentent chacune un inconvénient.",
+      "example": "Partir avant la fin ou manquer le dernier train : c’était son dilemme."
+    }
+  },
+  {
+    "publication_date": "2027-01-24",
+    "payload": {
+      "term": "essaimer",
+      "definition": "Pour des abeilles, quitter la ruche en groupe pour former une autre colonie ; au figuré, se diffuser en créant d’autres groupes.",
+      "example": "Née à Lyon, l’association a essaimé dans plusieurs villes."
+    }
+  },
+  {
+    "publication_date": "2027-01-25",
+    "payload": {
+      "term": "réminiscence",
+      "definition": "Souvenir qui revient sans être recherché, souvent de façon vague.",
+      "example": "Le parfum du lilas a éveillé en elle une réminiscence de son enfance."
+    }
+  },
+  {
+    "publication_date": "2027-01-26",
+    "payload": {
+      "term": "soubresaut",
+      "definition": "Secousse brusque et brève.",
+      "example": "Le bus a fait un soubresaut en franchissant le ralentisseur."
+    }
+  },
+  {
+    "publication_date": "2027-01-27",
+    "payload": {
+      "term": "primesautier",
+      "definition": "Qui s’exprime ou réagit spontanément, avec vivacité.",
+      "example": "De nature primesautière, elle a improvisé un toast qui a fait rire la table."
+    }
+  },
+  {
+    "publication_date": "2027-01-28",
+    "payload": {
+      "term": "acuité",
+      "definition": "Finesse d’un sens, notamment de la vue, ou capacité à percevoir avec précision.",
+      "example": "Malgré la distance, son acuité visuelle lui permettait de lire le panneau."
+    }
+  },
+  {
+    "publication_date": "2027-01-29",
+    "payload": {
+      "term": "ravauder",
+      "definition": "Réparer un tissu usé ou troué en reprenant ses mailles ou ses fils.",
+      "example": "Elle a ravaudé le talon de sa chaussette préférée."
+    }
+  },
+  {
+    "publication_date": "2027-01-30",
+    "payload": {
+      "term": "susurrer",
+      "definition": "Dire quelque chose à voix très basse, comme dans un murmure.",
+      "example": "Elle lui a susurré la réponse pour ne pas réveiller le bébé."
+    }
+  },
+  {
+    "publication_date": "2027-01-31",
+    "payload": {
+      "term": "embellie",
+      "definition": "Éclaircie passagère du temps ; au figuré, amélioration après une période difficile.",
+      "example": "Les réservations en hausse annoncent une embellie pour l’hôtel."
+    }
+  }
+]

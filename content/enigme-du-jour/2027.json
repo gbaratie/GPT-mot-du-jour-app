@@ -1,0 +1,219 @@
+[
+  {
+    "publication_date": "2027-01-01",
+    "payload": {
+      "question": "Tu plies une feuille carrée en deux de gauche à droite, puis en deux de haut en bas. Tu perces un trou à l’intérieur du petit carré, loin des bords. Une fois la feuille dépliée, quelle forme dessinent les quatre trous si tu les relies dans l’ordre autour du centre ?",
+      "answer": "Les plis sont deux axes de symétrie perpendiculaires. Déplier reproduit le trou en miroir de part et d’autre de chacun des axes. Les trous occupent donc les coins d’un rectangle ; si le trou était à égale distance des deux plis, c’est un carré."
+    }
+  },
+  {
+    "publication_date": "2027-01-02",
+    "payload": {
+      "question": "Léa classe les boissons ainsi : thé, café, jus. Sami : café, jus, thé. Zoé : jus, thé, café. Dans chaque classement, leur préférée est en premier. Un duel est gagné par la boisson préférée par au moins deux personnes. Une boisson bat-elle les deux autres ?",
+      "answer": "Non. Léa et Zoé préfèrent le thé au café ; Léa et Sami préfèrent le café au jus ; Sami et Zoé préfèrent le jus au thé. Chaque boisson gagne un duel et en perd un."
+    }
+  },
+  {
+    "publication_date": "2027-01-03",
+    "payload": {
+      "question": "Un cadran circulaire comporte six cases, de 0 à 5. À chaque tour, une aiguille avance de deux cases et l’autre recule d’une case. Elles partent toutes deux de 0. Sur quelle case se retrouvent-elles pour la première fois après le départ ?",
+      "answer": "Case 4. Après le premier tour, les aiguilles sont en 2 et en 5. Après le deuxième, celle qui avance atteint 4 et celle qui recule passe de 5 à 4."
+    }
+  },
+  {
+    "publication_date": "2027-01-04",
+    "payload": {
+      "question": "Quatre îles A, B, C et D sont reliées par cinq ponts : A–B, A–C, A–D, B–C et B–D. Peut-on partir de C, traverser chaque pont exactement une fois et finir sur D ?",
+      "answer": "Non. Dans un trajet qui emprunte chaque pont une fois, chaque arrivée à une île intermédiaire se combine avec un départ : cette île doit avoir un nombre pair de ponts. A et B ont chacune trois ponts et doivent donc être les deux extrémités, pas C et D."
+    }
+  },
+  {
+    "publication_date": "2027-01-05",
+    "payload": {
+      "question": "Trois enveloppes contiennent respectivement 1, 2 et 3 photos. On réunit les six photos et on en tire une au hasard. Quelle est la probabilité qu’elle provienne de l’enveloppe la plus remplie ?",
+      "answer": "Une chance sur deux. Trois des six photos proviennent de l’enveloppe la plus remplie, et chacune des six a la même chance d’être tirée."
+    }
+  },
+  {
+    "publication_date": "2027-01-06",
+    "payload": {
+      "question": "Trois roues dentées sont alignées et seules les roues voisines s’engrènent. La première et la dernière ont chacune 20 dents ; celle du milieu en a 40. Si la première effectue un tour dans le sens horaire, dans quel sens et de combien tourne la dernière ?",
+      "answer": "Un tour dans le sens horaire. Le passage entre deux roues inverse le sens de rotation ; il y a deux inversions. Les 20 dents entraînées sur la première en font défiler autant sur chaque roue : un demi-tour au milieu, puis un tour sur la dernière."
+    }
+  },
+  {
+    "publication_date": "2027-01-07",
+    "payload": {
+      "question": "Un robot suit ces instructions : avancer de deux mètres, tourner à droite, avancer d’un mètre, tourner à gauche. Tous les virages font un quart de tour. Il commence face au nord. Après trois répétitions, à quelle distance vers le nord et vers l’est se trouve-t-il de son départ ?",
+      "answer": "6 mètres vers le nord et 3 mètres vers l’est. À chaque répétition, le robot fait 2 mètres vers le nord, puis 1 mètre vers l’est. Le dernier virage le remet face au nord pour la répétition suivante."
+    }
+  },
+  {
+    "publication_date": "2027-01-08",
+    "payload": {
+      "question": "Lors d’un atelier, 18 personnes parlent anglais et 14 parlent espagnol. Elles sont 25 en tout et chacune parle au moins une des deux langues. Combien parlent les deux ?",
+      "answer": "7 personnes. En additionnant 18 et 14, on obtient 32, car chaque personne bilingue a été comptée deux fois. Il y a 25 personnes : l’écart de 7 correspond aux personnes comptées en double."
+    }
+  },
+  {
+    "publication_date": "2027-01-09",
+    "payload": {
+      "question": "Tu as des timbres de 1, 3 et 4 euros en quantité illimitée. Pour affranchir au prix exact de 6 euros, choisir à chaque étape le timbre admissible le plus cher donne-t-il le plus petit nombre de timbres ?",
+      "answer": "Non. Le choix du plus gros timbre commence par 4 €, puis demande deux timbres de 1 €. Deux timbres de 3 € suffisent, et aucun timbre seul ne vaut 6 €."
+    }
+  },
+  {
+    "publication_date": "2027-01-10",
+    "payload": {
+      "question": "Quatre pots contiennent 0, 0, 4 et 8 billes. Un mouvement consiste à transférer une bille d’un pot à un autre. Quel est le minimum de mouvements pour qu’ils contiennent tous le même nombre de billes ?",
+      "answer": "6 mouvements. Il y a 12 billes, soit 3 par pot à la fin. Les deux pots vides doivent chacun recevoir 3 billes, donc il faut au moins 6 transferts. On y arrive avec une bille du pot à 4 et cinq du pot à 8."
+    }
+  },
+  {
+    "publication_date": "2027-01-11",
+    "payload": {
+      "question": "Quatre livres de hauteurs 1, 2, 3 et 4 dm sont alignés. Depuis la gauche, un livre est visible s’il dépasse tous ceux qui le précèdent ; le premier se voit toujours. Le 4 dm est tout à droite et seuls deux livres sont visibles. Où doit se trouver le 3 dm ?",
+      "answer": "Le livre de 3 dm est le premier. Celui de 4 dm est visible à droite quoi qu’il arrive. Si le premier mesure moins de 3 dm, celui de 3 dm dépasse tous les livres placés avant lui et devient un troisième livre visible."
+    }
+  },
+  {
+    "publication_date": "2027-01-12",
+    "payload": {
+      "question": "Un atelier reçoit en moyenne 4 visiteurs par heure le matin et 8 l’après-midi. Il est ouvert 3 heures le matin et 1 heure l’après-midi. Quel est son nombre moyen de visiteurs par heure d’ouverture sur la journée entière ?",
+      "answer": "5 visiteurs par heure. Le matin représente 3 × 4 = 12 visiteurs et l’après-midi 1 × 8 = 8. On compte donc 20 visiteurs en 4 heures, et non la moyenne simple des deux taux."
+    }
+  },
+  {
+    "publication_date": "2027-01-13",
+    "payload": {
+      "question": "On peint des bandes opaques sur une feuille blanche. Une bande verticale traverse la feuille de bord en bord ; deux bandes horizontales, séparées, font de même. Combien d’îlots blancs distincts restent sur la feuille ?",
+      "answer": "6 îlots. La bande verticale fait deux colonnes blanches. Chacune est à son tour divisée en trois parties par les deux bandes horizontales."
+    }
+  },
+  {
+    "publication_date": "2027-01-14",
+    "payload": {
+      "question": "Ana, Bilal, Chloé et Diego forment deux équipes de deux. Seuls Ana et Bilal savent monter le projecteur et il faut une personne qui le sache dans chaque équipe. Chloé ne peut pas travailler avec Ana. Quelles sont les équipes ?",
+      "answer": "Ana et Diego d’un côté, Bilal et Chloé de l’autre. Ana et Bilal doivent être séparés pour que chaque équipe puisse monter le projecteur. Comme Chloé ne peut pas rejoindre Ana, elle doit rejoindre Bilal."
+    }
+  },
+  {
+    "publication_date": "2027-01-15",
+    "payload": {
+      "question": "Deux dés indépendants sont lancés. Le rouge vaut 1, 2, 3 ou 4 avec la même probabilité ; le bleu vaut 1 ou 2 avec la même probabilité. Parmi les huit résultats possibles, combien donnent un produit pair ?",
+      "answer": "6 résultats. Le produit est impair seulement si les deux valeurs sont impaires : cela correspond aux paires (1, 1) et (3, 1), dans l’ordre rouge puis bleu. Les 6 autres résultats donnent un produit pair."
+    }
+  },
+  {
+    "publication_date": "2027-01-16",
+    "payload": {
+      "question": "Sept tuiles portent les lettres A à G, dans cet ordre. Tu retires en même temps les deux tuiles qui entourent immédiatement D, puis tu recommences jusqu’à ce qu’il reste trois tuiles. Lesquelles ?",
+      "answer": "A, D et G. On retire d’abord C et E, puis B et F, qui sont devenues les voisines de D."
+    }
+  },
+  {
+    "publication_date": "2027-01-17",
+    "payload": {
+      "question": "Neuf personnes remplissent trois tentes de capacités 2, 3 et 4. La nuit suivante, chaque personne doit dormir sous une tente différente, sans dépasser les capacités. Est-ce possible ?",
+      "answer": "Oui. Deux personnes de la tente de 4 vont dans celle de 2 et deux dans celle de 3. Les trois de la tente de 3 vont dans celle de 4, puis les deux de la tente de 2 se séparent entre les tentes de 3 et de 4. On remplit ainsi 2, 3 et 4 places, sans que personne ne reste dans sa tente."
+    }
+  },
+  {
+    "publication_date": "2027-01-18",
+    "payload": {
+      "question": "Trois balises se trouvent sur une piste droite, aux mètres 0, 40 et 100. Les balises aux mètres 0 et 100 émettent chacune un bip au même instant. Tu es sur la piste et entends les deux bips en même temps. Le son se propage à la même vitesse dans les deux sens. À combien de mètres de la balise du milieu es-tu ?",
+      "answer": "10 mètres. En entendant simultanément les deux bips, tu sais que tu es à égale distance des balises 0 et 100, donc au mètre 50. La balise centrale est au mètre 40."
+    }
+  },
+  {
+    "publication_date": "2027-01-19",
+    "payload": {
+      "question": "Deux livres identiques pèsent autant que trois carnets identiques. Un livre et un carnet pèsent ensemble 250 g. Combien pèse un livre ?",
+      "answer": "150 g. Deux livres et deux carnets pèsent ensemble 500 g. Comme deux livres valent trois carnets, ces 500 g équivalent à cinq carnets. Un carnet pèse donc 100 g, et le livre pèse 250 − 100 = 150 g."
+    }
+  },
+  {
+    "publication_date": "2027-01-20",
+    "payload": {
+      "question": "Tu coupes un carré de papier suivant une diagonale. Tu recolles les deux triangles uniquement par leurs grands côtés, en les plaçant de part et d’autre de la jointure. Obtiens-tu forcément un carré, ou un autre contour est-il possible ?",
+      "answer": "Un carré, forcément. Le sommet à angle droit de chaque triangle est sur la médiatrice du côté collé. Les deux sommets sont symétriques par rapport à la jointure. Aux extrémités de celle-ci, deux angles de 45° forment un angle droit, et les quatre côtés extérieurs ont la même longueur."
+    }
+  },
+  {
+    "publication_date": "2027-01-21",
+    "payload": {
+      "question": "On trie les chaînes LETTRE, LETTRÉ et LETTRER par ordre alphabétique, sans tenir compte de l’accent. Si deux chaînes deviennent identiques, on conserve leur ordre de départ. Dans quel ordre apparaît la liste si elle part de LETTRÉ, LETTRER, LETTRE ?",
+      "answer": "LETTRÉ, LETTRE, LETTRER. Sans accent, les deux premiers sont égaux et gardent leur ordre de départ. Le troisième vient ensuite, car il prolonge LETTRE d’un R."
+    }
+  },
+  {
+    "publication_date": "2027-01-22",
+    "payload": {
+      "question": "Deux lettres différentes représentent deux chiffres différents, et B n’est pas nul : A + A + A = BA. Les deux côtés représentent des entiers en base dix, et BA est un nombre à deux chiffres. Que valent A et B ?",
+      "answer": "A vaut 5 et B vaut 1. Le nombre BA vaut 10B + A, donc 3A = 10B + A, ou A = 5B. Comme B n’est pas nul, seul B = 1 donne à A une valeur à un chiffre. En effet, 5 + 5 + 5 = 15."
+    }
+  },
+  {
+    "publication_date": "2027-01-23",
+    "payload": {
+      "question": "Trois lecteurs affichent le nombre de livres qu’ils ont lus : la moyenne vaut 8 et la médiane vaut 7. Le plus grand nombre est 12. Quel est le plus petit ?",
+      "answer": "5 livres. La moyenne de 8 donne un total de 24 livres. La médiane donne 7 pour le nombre du milieu. On retire 7 et 12 du total : il reste 5."
+    }
+  },
+  {
+    "publication_date": "2027-01-24",
+    "payload": {
+      "question": "Un rectangle est partagé par ses deux diagonales. Tu colories exactement deux des quatre régions en bleu et les autres en jaune. Deux dessins sont considérés comme identiques s’ils se correspondent par un demi-tour. Combien de motifs différents obtiens-tu ?",
+      "answer": "4 motifs. Les deux choix de régions opposées (haut et bas, ou gauche et droite) ne changent pas après un demi-tour. Les quatre choix de régions adjacentes se regroupent en deux paires : chaque choix devient celui situé en face. Cela fait 2 + 2 motifs."
+    }
+  },
+  {
+    "publication_date": "2027-01-25",
+    "payload": {
+      "question": "Un ascenseur dessert les étages 0 à 9. Il a deux boutons : monter de 3 ou descendre de 2 ; un déplacement qui sortirait de cette plage est impossible. En partant du 0, quel est le plus petit nombre de déplacements pour atteindre le 1 ?",
+      "answer": "Deux déplacements : monter de 0 à 3, puis descendre de 3 à 1. Aucun bouton ne mène au 1 directement depuis le 0."
+    }
+  },
+  {
+    "publication_date": "2027-01-26",
+    "payload": {
+      "question": "Sur un panneau de neuf cases en carré, deux cases sont voisines si elles partagent un côté. Peut-on placer trois aimants, un par case occupée, pour que chaque case vide soit voisine d’exactement un aimant ?",
+      "answer": "Oui. Place les trois aimants sur la rangée du milieu. Chacune des six cases vides touche l’aimant placé juste au-dessus ou juste en dessous, et ne touche aucun des deux autres par un côté."
+    }
+  },
+  {
+    "publication_date": "2027-01-27",
+    "payload": {
+      "question": "Cinq capteurs affichent 2, 5, 6, 8 et 9 degrés. Chaque valeur augmente de 2, puis le capteur le plus froid tombe en panne et sa mesure est écartée. De combien la moyenne des valeurs affichées augmente-t-elle par rapport au départ ?",
+      "answer": "3 °C. La moyenne initiale est (2 + 5 + 6 + 8 + 9) ÷ 5 = 6 °C. Après la hausse, on écarte 4 °C. Les quatre valeurs restantes, 7, 8, 10 et 11 °C, ont une moyenne de 9 °C."
+    }
+  },
+  {
+    "publication_date": "2027-01-28",
+    "payload": {
+      "question": "Trois boîtes A, B et C sont sur une table. Une boîte ne peut contenir que des boîtes strictement plus petites. A rentre dans B ; ni B ni C ne rentrent dans A. La taille est le seul critère et les trois tailles sont différentes. Peut-on les classer avec certitude ?",
+      "answer": "Non. Puisque A rentre dans B, B est plus grande que A. C ne rentre pas dans A et leurs tailles sont différentes, donc C est aussi plus grande que A. Rien ne dit laquelle de B ou C est la plus grande."
+    }
+  },
+  {
+    "publication_date": "2027-01-29",
+    "payload": {
+      "question": "Trois wagons A, B et C arrivent dans cet ordre devant une voie de garage à un seul accès. On peut laisser passer un wagon directement vers la sortie, le ranger au garage, ou envoyer vers la sortie le dernier wagon rangé. Peut-on obtenir l’ordre de sortie C, A, B ?",
+      "answer": "Non. Pour laisser passer C en premier, il faut ranger A, puis B. B est alors devant A au seul accès du garage ; il faut donc sortir B avant de pouvoir sortir A."
+    }
+  },
+  {
+    "publication_date": "2027-01-30",
+    "payload": {
+      "question": "Un parcours comporte un aller en ligne droite, une boucle fermée, puis le retour exactement sur l’aller. Un capteur compte toutes les traversées d’un portique placé sur l’aller, que la boucle ne croise pas. Depuis le départ des participants, il a compté 13 passages. Est-il possible que tout le monde ait terminé ?",
+      "answer": "Non. Chaque parcours terminé compte deux passages, un à l’aller et un au retour. Si tout le monde avait terminé, le total serait pair, alors que 13 est impair."
+    }
+  },
+  {
+    "publication_date": "2027-01-31",
+    "payload": {
+      "question": "Dans un sac, chaque carte A vaut 4 points et chaque carte B vaut 6 points ; il n’y a pas d’autres cartes. Est-il possible d’obtenir exactement 22 points avec un nombre pair de cartes ?",
+      "answer": "Oui. Trois cartes B et une carte A font 6 + 6 + 6 + 4 = 22 points, avec quatre cartes au total."
+    }
+  }
+]

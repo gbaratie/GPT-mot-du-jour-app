@@ -20,3 +20,12 @@ Objectif : une nouvelle entrée par jour dans chacune des trois collections. Pr�
 2. Comparer les propositions datées aux archives et au nouveau lot avec `make check-duplicates`. Examiner aussi les variantes numériques et les doublons de sens.
 3. Suivre le [skill de préparation éditoriale](../../.agents/skills/completer-contenus-du-jour/SKILL.md) et demander validation explicite du lot, sans afficher de réponse d’énigme.
 4. Après validation, remplir les champs requis, vérifier la couverture exacte et lancer les tests. Préserver les publications passées et leurs votes ; ne modifier une date déjà planifiée qu’après une décision explicite et une vérification de son état au moment de l’écriture.
+
+## Premier lot validé
+
+- Janvier 2027 : 31 mots, 31 énigmes et 31 citations, du 1er au 31 janvier inclus.
+- Mots du 4 au 31 décembre 2026 : 28 propositions nouvelles en remplacement des
+  reprises de 2025. Les 29 reprises du 5 novembre au 3 décembre sont conservées.
+- Avant publication : revérifier la date à Paris et les votes agrégés. Si une date
+  de remplacement a déjà été publiée ou notée, réconcilier la branche avec le
+  contenu effectivement affiché avant toute synchronisation.
