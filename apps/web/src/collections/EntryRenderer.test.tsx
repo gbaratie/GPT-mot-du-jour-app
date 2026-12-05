@@ -3,8 +3,73 @@ import { describe, expect, it } from "vitest";
 import { EntryRenderer } from "./EntryRenderer";
 
 const base = { collection_slug: "test", publication_date: "2026-11-04" };
+const method = {
+  ...base,
+  kind: "method" as const,
+  payload: {
+    title: "Une méthode de test",
+    summary: "Une idée courte.",
+    steps: ["Choisir une action.", "Lui réserver un créneau."],
+    example: "Un exemple de test.",
+    pitfall: "Une limite à connaître.",
+    source: "Une référence de test.",
+  },
+};
 
 describe("rendu par kind", () => {
+  it("garde la méthode synthétique et déplie ses passages indépendamment", async () => {
+    render(<EntryRenderer entry={method} />);
+    expect(screen.getByText(method.payload.title)).toBeVisible();
+    expect(screen.getByText(method.payload.summary)).toBeVisible();
+    expect(screen.queryByText(method.payload.steps[0])).not.toBeInTheDocument();
+    expect(screen.queryByText(method.payload.example)).not.toBeInTheDocument();
+    const how = screen.getByRole("button", { name: "Comment faire" });
+    expect(how).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(how);
+    expect(how).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById(how.getAttribute("aria-controls")!)).toHaveTextContent(
+      method.payload.steps[0],
+    );
+    expect(screen.getByRole("list")).toHaveTextContent(method.payload.steps[1]);
+    expect(screen.queryByText(method.payload.example)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Un exemple" }));
+    fireEvent.click(screen.getByRole("button", { name: "Le piège à éviter" }));
+    expect(screen.getByText(method.payload.example)).toBeVisible();
+    expect(screen.getByText(method.payload.pitfall)).toBeVisible();
+    fireEvent.click(how);
+    await waitFor(() =>
+      expect(screen.queryByText(method.payload.steps[0])).not.toBeInTheDocument(),
+    );
+    expect(screen.getByText(method.payload.example)).toBeVisible();
+  });
+  it("replie les passages d’une méthode lorsque la date ou la collection change", () => {
+    const { rerender } = render(<EntryRenderer entry={method} />);
+    fireEvent.click(screen.getByRole("button", { name: "Un exemple" }));
+    rerender(<EntryRenderer entry={{ ...method, publication_date: "2026-11-05" }} />);
+    expect(screen.queryByText(method.payload.example)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Un exemple" }));
+    rerender(
+      <EntryRenderer
+        entry={{ ...method, collection_slug: "autre", publication_date: "2026-11-05" }}
+      />,
+    );
+    expect(screen.queryByText(method.payload.example)).not.toBeInTheDocument();
+  });
+  it("omet les passages facultatifs absents et échappe le texte des méthodes", () => {
+    render(
+      <EntryRenderer
+        entry={{
+          ...method,
+          payload: { ...method.payload, pitfall: null, source: null, steps: ["<img src=x />"] },
+        }}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Le piège à éviter" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Comment faire" }));
+    expect(screen.getByText("<img src=x />")).toBeVisible();
+    expect(document.querySelector("img")).toBeNull();
+    expect(screen.queryByText(/Référence/)).not.toBeInTheDocument();
+  });
   it("présente un mot sans interpréter son contenu comme du HTML", () => {
     render(
       <EntryRenderer

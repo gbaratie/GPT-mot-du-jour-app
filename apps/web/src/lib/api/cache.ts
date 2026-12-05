@@ -29,6 +29,21 @@ export function isDailyEntry(value: unknown): value is DailyEntry {
       return text(payload.text) && text(payload.author) && optionalText(payload.source);
     case "riddle":
       return text(payload.question) && text(payload.answer) && optionalText(payload.hint);
+    case "method":
+      return (
+        text(payload.title) &&
+        payload.title.length <= 100 &&
+        text(payload.summary) &&
+        payload.summary.length <= 240 &&
+        Array.isArray(payload.steps) &&
+        payload.steps.length >= 1 &&
+        payload.steps.length <= 5 &&
+        payload.steps.every((step) => text(step) && step.length <= 240) &&
+        text(payload.example) &&
+        payload.example.length <= 500 &&
+        (payload.pitfall === null || (text(payload.pitfall) && payload.pitfall.length <= 300)) &&
+        (payload.source === null || (text(payload.source) && payload.source.length <= 300))
+      );
     default:
       return false;
   }
@@ -40,7 +55,7 @@ function isCollection(value: unknown): value is Collection {
     text(value.slug) &&
     text(value.name) &&
     typeof value.description === "string" &&
-    ["word", "quote", "riddle"].includes(value.kind as string) &&
+    ["word", "quote", "riddle", "method"].includes(value.kind as string) &&
     text(value.locale) &&
     typeof value.active === "boolean" &&
     typeof value.sort_order === "number" &&

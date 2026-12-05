@@ -1,8 +1,8 @@
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CollectionKind = Literal["word", "quote", "riddle"]
+CollectionKind = Literal["word", "quote", "riddle", "method"]
 
 
 class Payload(BaseModel):
@@ -27,10 +27,22 @@ class RiddlePayload(Payload):
     hint: str | None = Field(default=None, min_length=1)
 
 
+class MethodPayload(Payload):
+    title: str = Field(min_length=1, max_length=100)
+    summary: str = Field(min_length=1, max_length=240)
+    steps: list[Annotated[str, Field(min_length=1, max_length=240)]] = Field(
+        min_length=1, max_length=5
+    )
+    example: str = Field(min_length=1, max_length=500)
+    pitfall: str | None = Field(default=None, min_length=1, max_length=300)
+    source: str | None = Field(default=None, min_length=1, max_length=300)
+
+
 PAYLOAD_MODELS: dict[str, type[Payload]] = {
     "word": WordPayload,
     "quote": QuotePayload,
     "riddle": RiddlePayload,
+    "method": MethodPayload,
 }
 
 
