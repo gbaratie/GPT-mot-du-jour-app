@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Chaque jour",
+  "short_name": "Chaque jour",
+  "lang": "fr",
+  "description": "Un mot, une citation, une nouvelle découverte chaque jour.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f1116",
+  "background_color": "#0f1116",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

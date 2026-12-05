@@ -205,3 +205,13 @@ engagement ne révoque pas la navigation. La requête doit réussir avant de lan
 la sortie ; un échec conserve la carte. Les boutons et le clavier utilisent le
 même parcours. La préférence de réduction des animations supprime les ressorts
 et la sortie animée.
+
+## Raccourci sur l’écran d’accueil
+
+Le raccourci s’appelle « Chaque jour ». Son symbole généré associe un cerveau à un
+livre ouvert et reprend la palette du site. Le manifeste statique et les icônes
+sont dans `apps/web/public/`. Le manifeste résout ses chemins relativement à son
+URL et garde un identifiant stable. Le layout préfixe ses balises de métadonnées
+avec le même `NEXT_PUBLIC_BASE_PATH` que l’export Next.js. Aucun service worker ni
+mode hors ligne n’est ajouté. Pour refaire les exports, voir le skill
+`web-app-identity`.
