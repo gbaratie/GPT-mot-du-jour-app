@@ -8,6 +8,7 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import select
 
+from app.api.dependencies import get_today
 from app.collections import validate_payload
 from app.config import ROOT
 from app.content import load_content, sync_content
@@ -86,10 +87,57 @@ def test_methods_today_history_discovery_and_explicit_repetition(methods):
     history = methods.get("/api/v1/collections/test-methods/entries").json()
     assert [entry["publication_date"] for entry in history] == ["2025-12-31"]
     assert history[0]["payload"] == PAYLOAD
-    discovery = methods.get("/api/v1/collections/test-methods/discover?exclude=2026-01-01").json()
+    discovery = methods.get("/api/v1/collections/test-methods/discover").json()
     assert discovery == history
+    # Seeing a dated reminder excludes its method, including the first reference.
+    assert methods.get("/api/v1/collections/test-methods/discover?exclude=2026-01-01").json() == []
     # Reuse is editorially dated, never an implicit annual repeat.
     assert methods.get("/api/v1/collections/test-methods/entries/2027-01-01").status_code == 404
+
+
+@pytest.mark.parametrize("day", [date(2026, 12, 5), date(2026, 12, 14), date(2027, 1, 1)])
+def test_full_method_catalog_is_browsable_from_day_one_without_duplicate_reminders(
+    client, database, day
+):
+    definition, rows = next(
+        (definition, rows)
+        for definition, rows in load_content()
+        if definition.slug == "methodes-organisation"
+    )
+    _, factory = database
+    with factory.begin() as session:
+        collection = DailyCollection(**definition.model_dump(exclude={"coverage"}))
+        session.add(collection)
+        session.flush()
+        session.add_all(DailyEntry(collection_id=collection.id, **row) for row in rows)
+    client.app.dependency_overrides[get_today] = lambda: day
+    path = "/api/v1/collections/methodes-organisation"
+    response = client.get(f"{path}/discover?limit=20")
+    assert response.status_code == 200
+    catalog = response.json()
+    assert len(catalog) == 9
+    assert len({entry["payload"]["title"] for entry in catalog}) == 9
+    assert {entry["publication_date"] for entry in catalog} == {
+        f"2026-12-{n:02d}" for n in range(5, 14)
+    }
+    excluded = client.get(f"{path}/discover?limit=20&exclude=2026-12-14").json()
+    assert len(excluded) == 8
+    assert "Les blocs de temps" not in {entry["payload"]["title"] for entry in excluded}
+    assert len(client.get(f"{path}/discover?limit=2").json()) == 2
+    exhausted = client.get(
+        f"{path}/discover", params={"exclude": [entry["publication_date"] for entry in catalog]}
+    )
+    assert exhausted.json() == []
+    today = client.get(f"{path}/today")
+    if day.year == 2026:
+        assert today.json()["publication_date"] == str(day)
+        assert today.json()["payload"]["title"] == "Les blocs de temps"
+    else:
+        assert today.status_code == 404
+    # Other collections retain the publication-date cutoff.
+    client.app.dependency_overrides[get_today] = lambda: date(2026, 1, 1)
+    words = client.get("/api/v1/collections/mot-du-jour/discover").json()
+    assert all(entry["publication_date"] <= "2026-01-01" for entry in words)
 
 
 def test_methods_support_feedback_and_favorites(methods):

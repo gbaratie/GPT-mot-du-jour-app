@@ -23,6 +23,34 @@ def fetch(url: str, origin: str, *, method: str = "GET"):
         return response.read(), response.headers
 
 
+def check_method_catalog(api_url: str, origin: str, slug: str):
+    expected = {}
+    for path in sorted((ROOT / "content" / slug).glob("*.json")):
+        for row in json.loads(path.read_text(encoding="utf-8")):
+            title, day = row["payload"]["title"], row["publication_date"]
+            expected[title] = min(expected.get(title, day), day)
+    for attempt in range(12):
+        try:
+            body, _ = fetch(f"{api_url}/api/v1/collections/{slug}/discover?limit=20", origin)
+            entries = json.loads(body)
+            titles = {entry["payload"]["title"] for entry in entries}
+            assert len(entries) == len(titles) == min(20, len(expected)), (
+                "Catalogue des méthodes incomplet ou rappels dupliqués"
+            )
+            assert all(
+                entry["collection_slug"] == slug
+                and expected[entry["payload"]["title"]] == entry["publication_date"]
+                for entry in entries
+            ), "Référence de méthode inattendue"
+            print(f"Méthodes : {len(entries)} cartes distinctes accessibles dans le catalogue.")
+            return
+        except (URLError, TimeoutError, AssertionError):
+            if attempt == 11:
+                raise
+            # The API and Pages deploy independently. Wait for the new API behavior.
+            time.sleep(5)
+
+
 def check_api(api_url: str, origin: str):
     for attempt in range(5):
         try:
@@ -53,6 +81,8 @@ def check_api(api_url: str, origin: str):
         assert entry["collection_slug"] == slug and entry["kind"] == collection["kind"]
         assert entry["publication_date"] == sample["publication_date"]
         assert all(entry["payload"][key] == value for key, value in sample["payload"].items())
+        if collection["kind"] == "method":
+            check_method_catalog(api_url, origin, slug)
 
     paris = ZoneInfo("Europe/Paris")
     before = datetime.now(paris).date().isoformat()

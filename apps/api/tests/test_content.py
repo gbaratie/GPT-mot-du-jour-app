@@ -12,7 +12,8 @@ from app.collections import validate_payload
 from app.config import ROOT
 from app.content import ContentError, import_legacy, load_content, sync_content
 from app.db import Base, create_database
-from app.models import DailyEntry
+from app.models import DailyCollection, DailyEntry
+from app.repositories.collections import CollectionRepository
 from app.repositories.feedback import FeedbackRepository
 
 
@@ -225,6 +226,14 @@ def test_postgres_migration_and_sync():
     engine, factory = create_database(url)
     with factory() as session:
         assert session.scalar(select(func.count()).select_from(DailyEntry)) == expected_count
+        methods = session.scalar(
+            select(DailyCollection).where(DailyCollection.slug == "methodes-organisation")
+        )
+        repository = CollectionRepository(session)
+        catalog = repository.discover_methods(methods.id, [], 20)
+        assert len(catalog) == 9
+        assert len({entry.payload["title"] for entry in catalog}) == 9
+        assert len(repository.discover_methods(methods.id, [date(2026, 12, 14)], 20)) == 8
         entry = session.scalar(select(DailyEntry).order_by(DailyEntry.id))
         feedback = FeedbackRepository(session)
         feedback.save(entry.id, "1" * 64, "like")
