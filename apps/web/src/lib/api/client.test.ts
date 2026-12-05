@@ -30,6 +30,35 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
+it("conserve le catalogue des méthodes après rechargement, même au-delà de la date du jour", async () => {
+  const method: DailyEntry = {
+    kind: "method",
+    collection_slug: "methodes-organisation",
+    publication_date: "2026-12-06",
+    payload: {
+      title: "Une méthode de test",
+      summary: "Une idée courte.",
+      steps: ["Une étape."],
+      example: "Un exemple.",
+      pitfall: null,
+      source: null,
+    },
+  };
+  const reminder = { ...method, publication_date: "2026-12-15" };
+  save(`${scope}/today`, { date: "2026-12-05", items: [] });
+  const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => [method, reminder] });
+  vi.stubGlobal("fetch", fetch);
+  await api.discover(method.collection_slug, []);
+  fetch.mockRejectedValue(new Error("offline"));
+  const stored = api.saved(method.collection_slug);
+  expect(stored).toHaveLength(1);
+  expect(stored[0].payload).toEqual(method.payload);
+  expect(await api.entry(method.collection_slug, method.publication_date)).toEqual(method);
+  // A reminder already seen also excludes the other dated copies in storage.
+  expect(api.saved(method.collection_slug, [reminder.publication_date])).toEqual([]);
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
 it("conserve les publications d’un lot après rechargement et évite un nouvel appel", async () => {
   const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => [entry] });
   vi.stubGlobal("fetch", fetch);

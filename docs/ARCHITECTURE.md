@@ -135,6 +135,15 @@ La sélection porte sur une seule collection active et les publications jusqu’
 aujourd’hui inclus, calculé par l’API à Paris. Le hasard est appliqué en SQL ;
 aucune date vide n’est tirée. Une collection épuisée renvoie un tableau vide.
 
+Les collections `method` proposent à la place leur catalogue complet, y compris
+les méthodes dont la mise en avant est planifiée à une date future. Le tirage
+regroupe les rappels par titre et renvoie la première publication de chaque méthode
+comme référence stable. Une date exclue retire aussi les autres rappels de cette
+même méthode. La carte du jour et les archives gardent leurs dates exactes.
+Le cache navigateur conserve également ce catalogue sans le filtrer par la date
+du jour. La pile reconnaît une méthode par son titre pour éviter de présenter
+successivement deux rappels identiques. « Recommencer » ouvre un nouveau parcours.
+
 Les cartes proposent un balayage horizontal, des boutons et les flèches clavier
 lorsque la carte a le focus. Retour permet de relire le parcours courant. Les 30
 dernières dates vues par collection sont conservées sur cet appareil ; les dates

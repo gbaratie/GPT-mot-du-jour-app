@@ -1,3 +1,11 @@
+import type { DailyEntry } from "./api/types";
+
+export function discoveryIdentity(entry: DailyEntry): string {
+  return entry.kind === "method"
+    ? `method:${entry.payload.title}`
+    : `date:${entry.publication_date}`;
+}
+
 const key = (slug: string) => `daily-seen-v1:${slug}`;
 export function recentDates(slug: string): string[] {
   try {

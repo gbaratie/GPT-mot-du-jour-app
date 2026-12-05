@@ -23,6 +23,46 @@ beforeEach(() => {
   vi.spyOn(api, "saved").mockReturnValue([]);
 });
 afterEach(() => vi.restoreAllMocks());
+it("parcourt les méthodes distinctes depuis un rappel du jour et permet de recommencer", async () => {
+  const method = (date: string, title: string): DailyEntry => ({
+    kind: "method",
+    collection_slug: "methodes-organisation",
+    publication_date: date,
+    payload: {
+      title,
+      summary: "Une idée courte.",
+      steps: ["Une étape."],
+      example: "Un exemple.",
+      pitfall: null,
+      source: null,
+    },
+  });
+  const first = method("2026-12-05", "Première méthode");
+  const second = method("2026-12-06", "Deuxième méthode");
+  const third = method("2026-12-07", "Troisième méthode");
+  const discover = vi
+    .spyOn(api, "discover")
+    .mockResolvedValueOnce([first, second, { ...second, publication_date: "2026-12-15" }, third])
+    .mockResolvedValue([]);
+  render(
+    <DiscoveryDeck
+      slug="methodes-organisation"
+      locale="fr-FR"
+      initial={{ ...first, publication_date: "2026-12-14" }}
+    />,
+  );
+  for (const title of ["Deuxième méthode", "Troisième méthode"]) {
+    fireEvent.click(screen.getByRole("button", { name: "Autre découverte" }));
+    await waitFor(() => expect(within(screen.getByRole("group")).getByText(title)).toBeVisible());
+  }
+  await screen.findByRole("button", { name: "Recommencer" });
+  discover.mockResolvedValue([first, second]);
+  fireEvent.click(screen.getByRole("button", { name: "Recommencer" }));
+  await waitFor(() =>
+    expect(within(screen.getByRole("group")).getByText("Première méthode")).toBeVisible(),
+  );
+});
+
 it("exclut les cartes récentes, revient à la précédente et conserve un lot sans nouvel appel", async () => {
   markSeen("mot-du-jour", "2026-11-01");
   vi.spyOn(api, "saved").mockReturnValue([]);

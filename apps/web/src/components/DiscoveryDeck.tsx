@@ -19,7 +19,7 @@ import { EntryRenderer } from "@/collections/EntryRenderer";
 import { api, ApiError } from "@/lib/api/client";
 import type { DailyEntry } from "@/lib/api/types";
 import { formatDate } from "@/lib/dates";
-import { clearRecent, markSeen, recentDates } from "@/lib/discovery";
+import { clearRecent, discoveryIdentity, markSeen, recentDates } from "@/lib/discovery";
 
 type Props = {
   slug: string;
@@ -45,6 +45,7 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
   const navigated = useRef(false);
   const lastInitial = useRef(initial);
   const sessionSeen = useRef(new Set<string>());
+  const sessionIdentities = useRef(new Set<string>());
   const controller = useRef<AbortController | null>(null);
   const pending = useRef<Promise<DailyEntry | null> | null>(null);
   const candidate = useRef<DailyEntry | null>(null);
@@ -60,6 +61,11 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
     const dates = new Set([...recentDates(slug), ...sessionSeen.current].slice(-99));
     if (current) dates.add(current.publication_date);
     return dates;
+  }
+  function seenIdentities() {
+    const identities = new Set(sessionIdentities.current);
+    if (current) identities.add(discoveryIdentity(current));
+    return identities;
   }
   // Refill independently of the next-card promise, so saved cards remain usable
   // while the service wakes up. Never replace a preview the reader already sees.
@@ -80,10 +86,14 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
       .then((entries) => {
         if (!mounted.current || request.signal.aborted || version !== generation.current) return;
         const seen = excluded();
+        const identities = seenIdentities();
         if (candidate.current) seen.add(candidate.current.publication_date);
+        if (candidate.current) identities.add(discoveryIdentity(candidate.current));
         pool.current = [...pool.current, ...entries].filter((entry) => {
-          if (seen.has(entry.publication_date)) return false;
+          const identity = discoveryIdentity(entry);
+          if (seen.has(entry.publication_date) || identities.has(identity)) return false;
           seen.add(entry.publication_date);
+          identities.add(identity);
           return true;
         });
         exhausted.current = entries.length === 0;
@@ -118,16 +128,23 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
       if (!cacheLoaded.current) {
         cacheLoaded.current = true;
         pool.current = api
-          .saved(slug)
+          .saved(slug, [...dates])
           .filter((entry) => !dates.has(entry.publication_date))
           .slice(0, 12);
         void refill();
       }
-      let available = pool.current.filter((e) => !dates.has(e.publication_date));
+      let available = pool.current.filter(
+        (entry) =>
+          !dates.has(entry.publication_date) && !seenIdentities().has(discoveryIdentity(entry)),
+      );
       if (!available.length) {
         await refill();
         if (!mounted.current || version !== generation.current) return null;
-        available = pool.current.filter((entry) => !excluded().has(entry.publication_date));
+        available = pool.current.filter(
+          (entry) =>
+            !excluded().has(entry.publication_date) &&
+            !seenIdentities().has(discoveryIdentity(entry)),
+        );
         if (!available.length && refillError.current) throw refillError.current;
       }
       if (!mounted.current || version !== generation.current) return null;
@@ -178,6 +195,7 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
       if (current) {
         markSeen(slug, current.publication_date);
         sessionSeen.current.add(current.publication_date);
+        sessionIdentities.current.add(discoveryIdentity(current));
       }
       if (position >= trail.length - 1) void prepare();
     };
@@ -215,6 +233,7 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
       pool.current = [];
       clearRecent(slug);
       sessionSeen.current.clear();
+      sessionIdentities.current.clear();
       candidate.current = null;
       setPrepared(null);
     }
@@ -253,6 +272,7 @@ export default function DiscoveryDeck({ slug, locale, initial, heading, action }
     else {
       markSeen(slug, target.publication_date);
       sessionSeen.current.add(target.publication_date);
+      sessionIdentities.current.add(discoveryIdentity(target));
       candidate.current = null;
       setPrepared(null);
       setTrail((old) => [...old, target]);

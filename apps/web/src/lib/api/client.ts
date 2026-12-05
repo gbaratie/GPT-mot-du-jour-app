@@ -10,6 +10,7 @@ import {
 } from "./cache";
 import type { DailyEntry, TodayResponse, Feedback, FeedbackVote } from "./types";
 import { readerId } from "../reader";
+import { discoveryIdentity } from "../discovery";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 type ReadOptions = { fallback?: boolean };
@@ -166,13 +167,32 @@ export const api = {
     feedbackRequest<Feedback>(feedbackPath(slug, day), undefined, vote),
   favorites: (offset = 0, signal?: AbortSignal) =>
     feedbackRequest<DailyEntry[]>(`/feedback/favorites?limit=20&offset=${offset}`, signal),
-  saved: (slug: string) => {
+  saved: (slug: string, exclude: string[] = []) => {
     const today = readResponse<TodayResponse>("/today", cacheAge)?.date;
-    const dated = today
-      ? savedEntries(slug, API_URL).filter((e) => e.publication_date <= today)
-      : [];
-    const pool = discoveryPool(slug).filter((entry) => !today || entry.publication_date <= today);
-    return [...new Map([...pool, ...dated].map((e) => [e.publication_date, e])).values()];
+    const stored = savedEntries(slug, API_URL);
+    const excludedDates = new Set(exclude);
+    const seenMethods = new Set(
+      stored
+        .filter((entry) => entry.kind === "method" && excludedDates.has(entry.publication_date))
+        .map(discoveryIdentity),
+    );
+    const dated = stored.filter(
+      (entry) => entry.kind === "method" || (today && entry.publication_date <= today),
+    );
+    const pool = discoveryPool(slug).filter(
+      (entry) => entry.kind === "method" || !today || entry.publication_date <= today,
+    );
+    return [
+      ...new Map(
+        [...pool, ...dated]
+          .filter(
+            (entry) =>
+              !excludedDates.has(entry.publication_date) &&
+              !seenMethods.has(discoveryIdentity(entry)),
+          )
+          .map((entry) => [discoveryIdentity(entry), entry]),
+      ).values(),
+    ];
   },
   discover: async (slug: string, exclude: string[], signal?: AbortSignal) => {
     const query = new URLSearchParams({ limit: "12" });

@@ -41,10 +41,12 @@ class CollectionService:
 
     def discover(self, slug: str, day: date, exclude: list[date], limit: int):
         collection = self.collection(slug)
-        return [
-            serialize_entry(collection, entry)
-            for entry in self.repository.discover(collection.id, day, exclude, limit)
-        ]
+        entries = (
+            self.repository.discover_methods(collection.id, exclude, limit)
+            if collection.kind == "method"
+            else self.repository.discover(collection.id, day, exclude, limit)
+        )
+        return [serialize_entry(collection, entry) for entry in entries]
 
     def today(self, day: date):
         entries = self.repository.today_entries(day)

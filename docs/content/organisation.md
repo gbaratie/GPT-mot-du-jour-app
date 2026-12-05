@@ -44,9 +44,12 @@ ordinaire de doublons et `add_entry.py` continuent à refuser les répétitions
 accidentelles ; les reprises autorisées se préparent en lot, comme pour les mots
 2026. `make validate` conserve tous ses contrôles de schéma, dates et couverture.
 
-La découverte et les favoris restent liés à chaque publication datée. Une méthode
-republiée est donc une nouvelle carte datée ; ses avis ne fusionnent pas avec ceux
-des autres dates. La découverte peut proposer un rappel d’un sujet déjà rencontré.
+Les neuf méthodes sont parcourables immédiatement par balayage, indépendamment de
+la date prévue pour leur mise en avant. La découverte propose une seule carte par
+titre, référencée à sa première date. Les rappels suivants ne multiplient pas les
+cartes du catalogue ; exclure un rappel déjà vu exclut aussi sa méthode.
+La carte du jour reste choisie à sa date exacte. Les favoris et les avis déjà
+enregistrés restent liés à leur publication datée, sans fusion ni suppression.
 Après la fin de couverture, aucune carte n’est inventée : les archives restent
 accessibles et « Recommencer » permet de revoir les cartes disponibles.
 
