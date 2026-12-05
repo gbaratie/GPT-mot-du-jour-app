@@ -3,7 +3,13 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.collections.registry import CollectionKind, QuotePayload, RiddlePayload, WordPayload
+from app.collections.registry import (
+    CollectionKind,
+    MethodPayload,
+    QuotePayload,
+    RiddlePayload,
+    WordPayload,
+)
 
 
 class CollectionRead(BaseModel):
@@ -38,7 +44,14 @@ class RiddleEntry(EntryBase):
     payload: RiddlePayload
 
 
-EntryRead = Annotated[WordEntry | QuoteEntry | RiddleEntry, Field(discriminator="kind")]
+class MethodEntry(EntryBase):
+    kind: Literal["method"]
+    payload: MethodPayload
+
+
+EntryRead = Annotated[
+    WordEntry | QuoteEntry | RiddleEntry | MethodEntry, Field(discriminator="kind")
+]
 
 
 class TodayItem(BaseModel):

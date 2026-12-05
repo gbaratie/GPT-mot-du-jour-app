@@ -19,7 +19,7 @@ def normalize(text: str) -> str:
 
 
 def subject(kind: str, payload: dict) -> str:
-    return payload[{"word": "term", "quote": "text", "riddle": "question"}[kind]]
+    return payload[{"word": "term", "quote": "text", "riddle": "question", "method": "title"}[kind]]
 
 
 def find_duplicates(definition, candidates: list[dict], content: list) -> list[dict]:

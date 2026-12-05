@@ -33,3 +33,8 @@ renderer sans nouvelle table. Les collections déjà implémentées sont `mot-du
 
 Le kind d'un slug existant est immuable. Pour désactiver une collection, conserver sa
 déclaration avec `active: false`.
+
+Le kind `method` est également disponible pour les cartes de méthodes synthétiques :
+`title`, `summary`, `steps`, `example`, `pitfall` et `source` facultatifs. Il n’exige
+pas une méthode inédite chaque jour : des reprises éditoriales explicitement approuvées
+peuvent être publiées à des dates exactes. Voir [Méthodes d’organisation](../content/organisation.md).

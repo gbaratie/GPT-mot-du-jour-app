@@ -52,7 +52,7 @@ def editorial(tmp_path):
 
 def test_repository_content_valid_and_legacy_year_complete():
     content = load_content()
-    assert len(content) == 3
+    assert len(content) == 4
     word, entries = content[0]
     assert word.kind == "word"
     words = {entry["publication_date"]: entry["payload"] for entry in entries}
@@ -74,14 +74,23 @@ def test_repository_content_valid_and_legacy_year_complete():
     new_terms = {words[day]["term"].casefold() for day in updated_days}
     assert len(new_terms) == len(updated_days)
     assert new_terms.isdisjoint(archived_terms)
-    assert [collection.kind for collection, _ in content] == ["word", "quote", "riddle"]
+    assert [collection.kind for collection, _ in content] == ["word", "quote", "riddle", "method"]
 
     january = {date(2027, 1, day) for day in range(1, 32)}
-    for _, rows in content:
+    for _, rows in content[:3]:
         days = {e["publication_date"] for e in rows}
         assert {date(2026, 1, 1), date(2026, 12, 31)} <= days
         assert sum(day.year == 2026 for day in days) == 365
         assert january <= days
+
+    methods, rows = content[3]
+    assert methods.slug == "methodes-organisation"
+    assert len(rows) == 27
+    assert [row["publication_date"] for row in rows] == [date(2026, 12, n) for n in range(5, 32)]
+    assert len({row["payload"]["title"] for row in rows}) == 9
+    # The approved reminders repeat exactly, without changing their first publication.
+    for index in range(9):
+        assert rows[index]["payload"] == rows[index + 9]["payload"] == rows[index + 18]["payload"]
 
 
 @pytest.mark.parametrize(

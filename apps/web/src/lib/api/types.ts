@@ -1,4 +1,4 @@
-export type CollectionKind = "word" | "quote" | "riddle";
+export type CollectionKind = "word" | "quote" | "riddle" | "method";
 export type FeedbackVote = "like" | "dislike";
 export type Feedback = { vote: FeedbackVote | null };
 
@@ -22,6 +22,17 @@ export type DailyEntry = EntryBase &
     | { kind: "word"; payload: { term: string; definition: string; example: string } }
     | { kind: "quote"; payload: { text: string; author: string; source: string | null } }
     | { kind: "riddle"; payload: { question: string; answer: string; hint: string | null } }
+    | {
+        kind: "method";
+        payload: {
+          title: string;
+          summary: string;
+          steps: string[];
+          example: string;
+          pitfall: string | null;
+          source: string | null;
+        };
+      }
   );
 
 export interface TodayResponse {

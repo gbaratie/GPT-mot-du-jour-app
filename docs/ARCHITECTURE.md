@@ -21,10 +21,17 @@ liens et assets. Les requêtes API utilisent une URL absolue indépendante.
 La contrainte unique `(collection_id, publication_date)` garantit un contenu par jour et
 collection et indexe les recherches par date et les archives.
 
-Les kinds `word`, `quote`, `riddle` sont enregistrés dans `collections/registry.py`.
+Les kinds `word`, `quote`, `riddle`, `method` sont enregistrés dans `collections/registry.py`.
 Pydantic interdit les champs inconnus et les chaînes vides. Les réponses OpenAPI sont
 des unions discriminées par `kind`. Le front reproduit cette union et rend le payload
 via un switch exhaustif. Aucun HTML éditorial n'est injecté.
+
+`method` contient `title`, `summary`, `steps`, `example` et les champs facultatifs
+`pitfall` et `source`. Son renderer garde les étapes, l’exemple et le piège à éviter
+dans des volets indépendants, initialement repliés. La migration `0003_method_kind`
+étend la contrainte SQL sans modifier les publications existantes. La collection
+d’organisation contient neuf méthodes, reprises aux dates approuvées du 5 au 31 décembre 2026 ; voir
+[le contrat éditorial](content/organisation.md).
 
 La collection est déclarée dans le manifeste éditorial. L'API la lit depuis la base après
 synchronisation ; le front lit le manifeste au build pour ses routes et sa navigation.
