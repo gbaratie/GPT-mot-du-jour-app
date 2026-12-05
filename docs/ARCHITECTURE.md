@@ -208,7 +208,7 @@ et la sortie animée.
 
 ## Raccourci sur l’écran d’accueil
 
-Le raccourci s’appelle « Chaque jour ». Son symbole généré associe un cerveau à un
+Le raccourci s’appelle « Smart Feed » ; le site conserve le nom « Chaque jour ». Son symbole généré associe un cerveau à un
 livre ouvert et reprend la palette du site. Le manifeste statique et les icônes
 sont dans `apps/web/public/`. Le manifeste résout ses chemins relativement à son
 URL et garde un identifiant stable. Le layout préfixe ses balises de métadonnées

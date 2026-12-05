@@ -20,8 +20,8 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 export const metadata: Metadata = {
   title: { default: "Chaque jour · Mot du jour", template: "%s · Chaque jour" },
   description: "Un mot, une citation, une nouvelle découverte chaque jour.",
-  applicationName: "Chaque jour",
-  appleWebApp: { capable: true, title: "Chaque jour" },
+  applicationName: "Smart Feed",
+  appleWebApp: { capable: true, title: "Smart Feed" },
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: [

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Chaque jour",
-  "short_name": "Chaque jour",
+  "name": "Smart Feed",
+  "short_name": "Smart Feed",
   "lang": "fr",
   "description": "Un mot, une citation, une nouvelle découverte chaque jour.",
   "start_url": "./",
