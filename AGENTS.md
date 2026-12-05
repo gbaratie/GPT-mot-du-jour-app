@@ -30,3 +30,9 @@ Ajouts de contenu : `docs/agents/ADD_ENTRIES.md`. Ajouts de collection :
 Pour une refonte du front ou un travail d’ergonomie mobile/ordinateur, lire
 `.agents/skills/adaptive-interface-design/SKILL.md`. Ce skill est autonome et peut
 être copié dans d’autres projets.
+
+Pour le nom ou l’icône du raccourci web sur écran d’accueil, utiliser
+`.agents/skills/web-app-identity/SKILL.md` (version dans `skills.lock.json`).
+Le nom actuel du site est « Chaque jour ». Pour ce projet, vérifier les métadonnées
+Next.js dans `apps/web/src/app/layout.tsx` et le préfixe d’export GitHub Pages
+`/GPT-mot-du-jour-app/` pour le manifeste, les icônes et les pages internes.

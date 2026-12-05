@@ -14,9 +14,23 @@ export const viewport: Viewport = {
   themeColor: "#0f1116",
 };
 
+// Metadata URLs are not Next.js navigational links; include the export prefix.
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
 export const metadata: Metadata = {
   title: { default: "Chaque jour · Mot du jour", template: "%s · Chaque jour" },
-  description: "Un mot, une citation, une nouvelle découverte chaque jour.",
+  description: "Mots, énigmes, citations et méthodes d’organisation à découvrir chaque jour.",
+  applicationName: "Smart Feed",
+  appleWebApp: { capable: true, title: "Smart Feed" },
+  manifest: `${basePath}/manifest.webmanifest`,
+  icons: {
+    icon: [
+      { url: `${basePath}/favicon.ico`, sizes: "any" },
+      { url: `${basePath}/icons/favicon-16.png`, sizes: "16x16", type: "image/png" },
+      { url: `${basePath}/icons/favicon-32.png`, sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: `${basePath}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

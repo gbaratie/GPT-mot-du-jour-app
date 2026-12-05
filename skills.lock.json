@@ -1,0 +1,15 @@
+{
+  "skills": {
+    "web-app-identity": {
+      "repository": "gbaratie/agent-skills",
+      "ref": "dd5344e5d55fd8adc3f5d5581fe4fff448d9a9db",
+      "path": "skills/web-app-identity",
+      "destination": ".agents/skills/web-app-identity",
+      "git_blob_sha": "e536a2be70803f8e5e044916414720ec57ac975d",
+      "files": {
+        "SKILL.md": "e536a2be70803f8e5e044916414720ec57ac975d",
+        "scripts/export-icons.py": "d5149f9d74ba665874f5040e9138900a1536cc2d"
+      }
+    }
+  }
+}
