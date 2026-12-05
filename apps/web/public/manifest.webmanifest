@@ -3,7 +3,7 @@
   "name": "Smart Feed",
   "short_name": "Smart Feed",
   "lang": "fr",
-  "description": "Un mot, une citation, une nouvelle découverte chaque jour.",
+  "description": "Mots, énigmes, citations et méthodes d’organisation à découvrir chaque jour.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

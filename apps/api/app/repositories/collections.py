@@ -51,6 +51,29 @@ class CollectionRepository:
             .limit(limit)
         ).all()
 
+    def discover_methods(self, collection_id: int, exclude: list[date], limit: int):
+        # A method is a catalog item; its dated repetitions only schedule reminders.
+        # Keep its first date as a stable reference for feedback and browser storage.
+        title = DailyEntry.payload["title"].as_string()
+        first_dates = (
+            select(func.min(DailyEntry.publication_date))
+            .where(DailyEntry.collection_id == collection_id)
+            .group_by(title)
+        )
+        excluded_titles = select(title).where(
+            DailyEntry.collection_id == collection_id, DailyEntry.publication_date.in_(exclude)
+        )
+        return self.session.scalars(
+            select(DailyEntry)
+            .where(
+                DailyEntry.collection_id == collection_id,
+                DailyEntry.publication_date.in_(first_dates),
+                title.not_in(excluded_titles),
+            )
+            .order_by(func.random())
+            .limit(limit)
+        ).all()
+
     def today_entries(self, day: date):
         return {
             entry.collection_id: entry

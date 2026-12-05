@@ -45,7 +45,8 @@
       "enum": [
         "word",
         "quote",
-        "riddle"
+        "riddle",
+        "method"
       ],
       "title": "Kind",
       "type": "string"

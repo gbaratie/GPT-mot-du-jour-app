@@ -1,0 +1,407 @@
+[
+  {
+    "publication_date": "2026-12-05",
+    "payload": {
+      "title": "Les blocs de temps",
+      "summary": "Réserver une place dans son calendrier pour une action importante.",
+      "steps": [
+        "Choisissez une action précise et estimez sa durée.",
+        "Réservez un créneau réaliste dans le calendrier.",
+        "À la fin, ajustez la suite en fonction de ce qui reste à faire."
+      ],
+      "example": "Demain, de 9 h à 9 h 45 : rédiger le plan du dossier, notifications coupées.",
+      "pitfall": "Remplir chaque minute : gardez des marges pour les imprévus.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-06",
+    "payload": {
+      "title": "La matrice d’Eisenhower",
+      "summary": "Distinguer ce qui est urgent de ce qui compte vraiment.",
+      "steps": [
+        "Classez les actions selon leur urgence et leur importance.",
+        "Traitez les urgences importantes ; planifiez ce qui est important sans être urgent.",
+        "Voyez ce qui peut être délégué, réduit ou abandonné parmi le reste."
+      ],
+      "example": "Une échéance demain se traite aujourd’hui ; préparer le projet du mois prochain mérite un créneau réservé.",
+      "pitfall": "Une demande pressante n’est pas automatiquement importante : vérifiez son impact.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-07",
+    "payload": {
+      "title": "La prochaine action",
+      "summary": "Transformer un projet flou en un geste concret pour démarrer.",
+      "steps": [
+        "Choisissez un projet qui vous bloque.",
+        "Demandez-vous quel est le prochain geste visible et réalisable.",
+        "Notez cette action avec un verbe et le résultat attendu."
+      ],
+      "example": "Remplacez « organiser le voyage » par « comparer trois horaires de train pour vendredi ».",
+      "pitfall": "« Avancer sur le dossier » reste un projet vague : précisez ce que vous allez faire.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-08",
+    "payload": {
+      "title": "La méthode Pomodoro",
+      "summary": "Alterner une courte période de concentration et une vraie pause.",
+      "steps": [
+        "Choisissez une action et lancez un minuteur de 25 minutes.",
+        "Travaillez sur cette seule action, puis faites 5 minutes de pause.",
+        "Après quatre périodes, prenez une pause plus longue de 15 à 30 minutes."
+      ],
+      "example": "Consacrez une période à relire deux pages, puis quittez l’écran pendant la pause.",
+      "pitfall": "Les durées sont des repères : adaptez-les à la tâche et à votre énergie.",
+      "source": "Francesco Cirillo, The Pomodoro Technique."
+    }
+  },
+  {
+    "publication_date": "2026-12-09",
+    "payload": {
+      "title": "La règle des deux minutes",
+      "summary": "Lors du tri, faire tout de suite une action vraiment très courte.",
+      "steps": [
+        "Quand vous examinez une tâche, vérifiez qu’elle est utile et réalisable.",
+        "Si elle prend moins de deux minutes, faites-la à ce moment-là.",
+        "Sinon, notez sa prochaine action pour la traiter plus tard."
+      ],
+      "example": "Pendant le tri des messages, confirmez un rendez-vous en une phrase ; planifiez la rédaction du compte rendu.",
+      "pitfall": "N’interrompez pas une séance de concentration pour traquer de petites tâches.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-10",
+    "payload": {
+      "title": "Le regroupement des tâches",
+      "summary": "Rassembler des actions similaires pour limiter les changements de contexte.",
+      "steps": [
+        "Repérez les tâches qui utilisent les mêmes outils ou le même mode de travail.",
+        "Regroupez-les dans un créneau dédié.",
+        "Prévoyez une façon de recevoir les véritables urgences en dehors de ce créneau."
+      ],
+      "example": "Traitez les factures ensemble, puis les messages à deux moments choisis de la journée.",
+      "pitfall": "Un regroupement ne doit pas retarder une échéance ni bloquer une personne qui attend.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-11",
+    "payload": {
+      "title": "La revue hebdomadaire",
+      "summary": "Faire le point chaque semaine pour retrouver un calendrier et une liste fiables.",
+      "steps": [
+        "Rassemblez vos notes et les engagements restés en suspens.",
+        "Relisez la semaine écoulée et les deux semaines à venir.",
+        "Mettez à jour les prochaines actions et réservez les créneaux prioritaires."
+      ],
+      "example": "Vendredi à 16 h, prenez 20 minutes pour vérifier les échéances et préparer le lundi.",
+      "pitfall": "Ne cherchez pas à terminer toutes les tâches pendant la revue : clarifiez la suite.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-12",
+    "payload": {
+      "title": "Les marges dans le calendrier",
+      "summary": "Laisser de la place entre les engagements pour absorber les imprévus.",
+      "steps": [
+        "Ajoutez aux rendez-vous le temps de préparation, de trajet et de transition.",
+        "Gardez au moins un espace libre dans la journée.",
+        "Quand un imprévu arrive, déplacez consciemment ce qui peut attendre."
+      ],
+      "example": "Une réunion finit à 11 h : commencez la tâche suivante à 11 h 15 pour noter les décisions et souffler.",
+      "pitfall": "Un espace libre n’est pas une invitation à accepter systématiquement un nouvel engagement.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-13",
+    "payload": {
+      "title": "Les trois priorités du jour",
+      "summary": "Choisir quelques résultats essentiels avant de se laisser absorber par les demandes.",
+      "steps": [
+        "Consultez le temps réellement disponible aujourd’hui.",
+        "Choisissez jusqu’à trois résultats utiles et réalistes.",
+        "Commencez par le plus important et réévaluez si une urgence réelle survient."
+      ],
+      "example": "Aujourd’hui : envoyer le devis, préparer la réunion et prendre le rendez-vous médical.",
+      "pitfall": "Trois est un maximum pratique, pas une obligation : une grosse priorité peut suffire.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-14",
+    "payload": {
+      "title": "Les blocs de temps",
+      "summary": "Réserver une place dans son calendrier pour une action importante.",
+      "steps": [
+        "Choisissez une action précise et estimez sa durée.",
+        "Réservez un créneau réaliste dans le calendrier.",
+        "À la fin, ajustez la suite en fonction de ce qui reste à faire."
+      ],
+      "example": "Demain, de 9 h à 9 h 45 : rédiger le plan du dossier, notifications coupées.",
+      "pitfall": "Remplir chaque minute : gardez des marges pour les imprévus.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-15",
+    "payload": {
+      "title": "La matrice d’Eisenhower",
+      "summary": "Distinguer ce qui est urgent de ce qui compte vraiment.",
+      "steps": [
+        "Classez les actions selon leur urgence et leur importance.",
+        "Traitez les urgences importantes ; planifiez ce qui est important sans être urgent.",
+        "Voyez ce qui peut être délégué, réduit ou abandonné parmi le reste."
+      ],
+      "example": "Une échéance demain se traite aujourd’hui ; préparer le projet du mois prochain mérite un créneau réservé.",
+      "pitfall": "Une demande pressante n’est pas automatiquement importante : vérifiez son impact.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-16",
+    "payload": {
+      "title": "La prochaine action",
+      "summary": "Transformer un projet flou en un geste concret pour démarrer.",
+      "steps": [
+        "Choisissez un projet qui vous bloque.",
+        "Demandez-vous quel est le prochain geste visible et réalisable.",
+        "Notez cette action avec un verbe et le résultat attendu."
+      ],
+      "example": "Remplacez « organiser le voyage » par « comparer trois horaires de train pour vendredi ».",
+      "pitfall": "« Avancer sur le dossier » reste un projet vague : précisez ce que vous allez faire.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-17",
+    "payload": {
+      "title": "La méthode Pomodoro",
+      "summary": "Alterner une courte période de concentration et une vraie pause.",
+      "steps": [
+        "Choisissez une action et lancez un minuteur de 25 minutes.",
+        "Travaillez sur cette seule action, puis faites 5 minutes de pause.",
+        "Après quatre périodes, prenez une pause plus longue de 15 à 30 minutes."
+      ],
+      "example": "Consacrez une période à relire deux pages, puis quittez l’écran pendant la pause.",
+      "pitfall": "Les durées sont des repères : adaptez-les à la tâche et à votre énergie.",
+      "source": "Francesco Cirillo, The Pomodoro Technique."
+    }
+  },
+  {
+    "publication_date": "2026-12-18",
+    "payload": {
+      "title": "La règle des deux minutes",
+      "summary": "Lors du tri, faire tout de suite une action vraiment très courte.",
+      "steps": [
+        "Quand vous examinez une tâche, vérifiez qu’elle est utile et réalisable.",
+        "Si elle prend moins de deux minutes, faites-la à ce moment-là.",
+        "Sinon, notez sa prochaine action pour la traiter plus tard."
+      ],
+      "example": "Pendant le tri des messages, confirmez un rendez-vous en une phrase ; planifiez la rédaction du compte rendu.",
+      "pitfall": "N’interrompez pas une séance de concentration pour traquer de petites tâches.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-19",
+    "payload": {
+      "title": "Le regroupement des tâches",
+      "summary": "Rassembler des actions similaires pour limiter les changements de contexte.",
+      "steps": [
+        "Repérez les tâches qui utilisent les mêmes outils ou le même mode de travail.",
+        "Regroupez-les dans un créneau dédié.",
+        "Prévoyez une façon de recevoir les véritables urgences en dehors de ce créneau."
+      ],
+      "example": "Traitez les factures ensemble, puis les messages à deux moments choisis de la journée.",
+      "pitfall": "Un regroupement ne doit pas retarder une échéance ni bloquer une personne qui attend.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-20",
+    "payload": {
+      "title": "La revue hebdomadaire",
+      "summary": "Faire le point chaque semaine pour retrouver un calendrier et une liste fiables.",
+      "steps": [
+        "Rassemblez vos notes et les engagements restés en suspens.",
+        "Relisez la semaine écoulée et les deux semaines à venir.",
+        "Mettez à jour les prochaines actions et réservez les créneaux prioritaires."
+      ],
+      "example": "Vendredi à 16 h, prenez 20 minutes pour vérifier les échéances et préparer le lundi.",
+      "pitfall": "Ne cherchez pas à terminer toutes les tâches pendant la revue : clarifiez la suite.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-21",
+    "payload": {
+      "title": "Les marges dans le calendrier",
+      "summary": "Laisser de la place entre les engagements pour absorber les imprévus.",
+      "steps": [
+        "Ajoutez aux rendez-vous le temps de préparation, de trajet et de transition.",
+        "Gardez au moins un espace libre dans la journée.",
+        "Quand un imprévu arrive, déplacez consciemment ce qui peut attendre."
+      ],
+      "example": "Une réunion finit à 11 h : commencez la tâche suivante à 11 h 15 pour noter les décisions et souffler.",
+      "pitfall": "Un espace libre n’est pas une invitation à accepter systématiquement un nouvel engagement.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-22",
+    "payload": {
+      "title": "Les trois priorités du jour",
+      "summary": "Choisir quelques résultats essentiels avant de se laisser absorber par les demandes.",
+      "steps": [
+        "Consultez le temps réellement disponible aujourd’hui.",
+        "Choisissez jusqu’à trois résultats utiles et réalistes.",
+        "Commencez par le plus important et réévaluez si une urgence réelle survient."
+      ],
+      "example": "Aujourd’hui : envoyer le devis, préparer la réunion et prendre le rendez-vous médical.",
+      "pitfall": "Trois est un maximum pratique, pas une obligation : une grosse priorité peut suffire.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-23",
+    "payload": {
+      "title": "Les blocs de temps",
+      "summary": "Réserver une place dans son calendrier pour une action importante.",
+      "steps": [
+        "Choisissez une action précise et estimez sa durée.",
+        "Réservez un créneau réaliste dans le calendrier.",
+        "À la fin, ajustez la suite en fonction de ce qui reste à faire."
+      ],
+      "example": "Demain, de 9 h à 9 h 45 : rédiger le plan du dossier, notifications coupées.",
+      "pitfall": "Remplir chaque minute : gardez des marges pour les imprévus.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-24",
+    "payload": {
+      "title": "La matrice d’Eisenhower",
+      "summary": "Distinguer ce qui est urgent de ce qui compte vraiment.",
+      "steps": [
+        "Classez les actions selon leur urgence et leur importance.",
+        "Traitez les urgences importantes ; planifiez ce qui est important sans être urgent.",
+        "Voyez ce qui peut être délégué, réduit ou abandonné parmi le reste."
+      ],
+      "example": "Une échéance demain se traite aujourd’hui ; préparer le projet du mois prochain mérite un créneau réservé.",
+      "pitfall": "Une demande pressante n’est pas automatiquement importante : vérifiez son impact.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-25",
+    "payload": {
+      "title": "La prochaine action",
+      "summary": "Transformer un projet flou en un geste concret pour démarrer.",
+      "steps": [
+        "Choisissez un projet qui vous bloque.",
+        "Demandez-vous quel est le prochain geste visible et réalisable.",
+        "Notez cette action avec un verbe et le résultat attendu."
+      ],
+      "example": "Remplacez « organiser le voyage » par « comparer trois horaires de train pour vendredi ».",
+      "pitfall": "« Avancer sur le dossier » reste un projet vague : précisez ce que vous allez faire.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-26",
+    "payload": {
+      "title": "La méthode Pomodoro",
+      "summary": "Alterner une courte période de concentration et une vraie pause.",
+      "steps": [
+        "Choisissez une action et lancez un minuteur de 25 minutes.",
+        "Travaillez sur cette seule action, puis faites 5 minutes de pause.",
+        "Après quatre périodes, prenez une pause plus longue de 15 à 30 minutes."
+      ],
+      "example": "Consacrez une période à relire deux pages, puis quittez l’écran pendant la pause.",
+      "pitfall": "Les durées sont des repères : adaptez-les à la tâche et à votre énergie.",
+      "source": "Francesco Cirillo, The Pomodoro Technique."
+    }
+  },
+  {
+    "publication_date": "2026-12-27",
+    "payload": {
+      "title": "La règle des deux minutes",
+      "summary": "Lors du tri, faire tout de suite une action vraiment très courte.",
+      "steps": [
+        "Quand vous examinez une tâche, vérifiez qu’elle est utile et réalisable.",
+        "Si elle prend moins de deux minutes, faites-la à ce moment-là.",
+        "Sinon, notez sa prochaine action pour la traiter plus tard."
+      ],
+      "example": "Pendant le tri des messages, confirmez un rendez-vous en une phrase ; planifiez la rédaction du compte rendu.",
+      "pitfall": "N’interrompez pas une séance de concentration pour traquer de petites tâches.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-28",
+    "payload": {
+      "title": "Le regroupement des tâches",
+      "summary": "Rassembler des actions similaires pour limiter les changements de contexte.",
+      "steps": [
+        "Repérez les tâches qui utilisent les mêmes outils ou le même mode de travail.",
+        "Regroupez-les dans un créneau dédié.",
+        "Prévoyez une façon de recevoir les véritables urgences en dehors de ce créneau."
+      ],
+      "example": "Traitez les factures ensemble, puis les messages à deux moments choisis de la journée.",
+      "pitfall": "Un regroupement ne doit pas retarder une échéance ni bloquer une personne qui attend.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-29",
+    "payload": {
+      "title": "La revue hebdomadaire",
+      "summary": "Faire le point chaque semaine pour retrouver un calendrier et une liste fiables.",
+      "steps": [
+        "Rassemblez vos notes et les engagements restés en suspens.",
+        "Relisez la semaine écoulée et les deux semaines à venir.",
+        "Mettez à jour les prochaines actions et réservez les créneaux prioritaires."
+      ],
+      "example": "Vendredi à 16 h, prenez 20 minutes pour vérifier les échéances et préparer le lundi.",
+      "pitfall": "Ne cherchez pas à terminer toutes les tâches pendant la revue : clarifiez la suite.",
+      "source": "David Allen, Getting Things Done."
+    }
+  },
+  {
+    "publication_date": "2026-12-30",
+    "payload": {
+      "title": "Les marges dans le calendrier",
+      "summary": "Laisser de la place entre les engagements pour absorber les imprévus.",
+      "steps": [
+        "Ajoutez aux rendez-vous le temps de préparation, de trajet et de transition.",
+        "Gardez au moins un espace libre dans la journée.",
+        "Quand un imprévu arrive, déplacez consciemment ce qui peut attendre."
+      ],
+      "example": "Une réunion finit à 11 h : commencez la tâche suivante à 11 h 15 pour noter les décisions et souffler.",
+      "pitfall": "Un espace libre n’est pas une invitation à accepter systématiquement un nouvel engagement.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2026-12-31",
+    "payload": {
+      "title": "Les trois priorités du jour",
+      "summary": "Choisir quelques résultats essentiels avant de se laisser absorber par les demandes.",
+      "steps": [
+        "Consultez le temps réellement disponible aujourd’hui.",
+        "Choisissez jusqu’à trois résultats utiles et réalistes.",
+        "Commencez par le plus important et réévaluez si une urgence réelle survient."
+      ],
+      "example": "Aujourd’hui : envoyer le devis, préparer la réunion et prendre le rendez-vous médical.",
+      "pitfall": "Trois est un maximum pratique, pas une obligation : une grosse priorité peut suffire.",
+      "source": null
+    }
+  }
+]

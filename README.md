@@ -2,6 +2,12 @@
 
 Une application de découvertes quotidiennes : mots français, citations et énigmes, avec consultation par date et archives. Monorepo léger inspiré de [gb](https://github.com/gbaratie/gb) et [kahin](https://github.com/gbaratie/kahin).
 
+La rubrique **Méthodes d’organisation** propose des cartes synthétiques avec étapes,
+exemple et piège à éviter dépliables. Neuf méthodes sont publiées du 5 au 31 décembre
+2026, avec un rappel tous les neuf jours. Voir [le contrat éditorial](docs/content/organisation.md).
+Le catalogue des neuf méthodes est parcourable immédiatement par balayage ; les dates
+servent à choisir la méthode mise en avant du jour, sans limiter le catalogue.
+
 | Composant | Stack | Hébergement cible |
 | --- | --- | --- |
 | `apps/web` | Next.js, React, TypeScript, MUI, export statique | GitHub Pages |

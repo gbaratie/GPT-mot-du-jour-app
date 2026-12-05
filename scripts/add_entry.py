@@ -96,6 +96,14 @@ def main():
         "word": {"term": "", "definition": "", "example": ""},
         "quote": {"text": "", "author": "", "source": None},
         "riddle": {"question": "", "answer": "", "hint": None},
+        "method": {
+            "title": "",
+            "summary": "",
+            "steps": [""],
+            "example": "",
+            "pitfall": None,
+            "source": None,
+        },
     }
     draft = ROOT / "work" / "drafts" / f"{args.collection}-{args.date}.json"
     if draft.exists():

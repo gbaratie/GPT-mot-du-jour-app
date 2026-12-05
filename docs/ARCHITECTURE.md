@@ -21,10 +21,17 @@ liens et assets. Les requêtes API utilisent une URL absolue indépendante.
 La contrainte unique `(collection_id, publication_date)` garantit un contenu par jour et
 collection et indexe les recherches par date et les archives.
 
-Les kinds `word`, `quote`, `riddle` sont enregistrés dans `collections/registry.py`.
+Les kinds `word`, `quote`, `riddle`, `method` sont enregistrés dans `collections/registry.py`.
 Pydantic interdit les champs inconnus et les chaînes vides. Les réponses OpenAPI sont
 des unions discriminées par `kind`. Le front reproduit cette union et rend le payload
 via un switch exhaustif. Aucun HTML éditorial n'est injecté.
+
+`method` contient `title`, `summary`, `steps`, `example` et les champs facultatifs
+`pitfall` et `source`. Son renderer garde les étapes, l’exemple et le piège à éviter
+dans des volets indépendants, initialement repliés. La migration `0003_method_kind`
+étend la contrainte SQL sans modifier les publications existantes. La collection
+d’organisation contient neuf méthodes, reprises aux dates approuvées du 5 au 31 décembre 2026 ; voir
+[le contrat éditorial](content/organisation.md).
 
 La collection est déclarée dans le manifeste éditorial. L'API la lit depuis la base après
 synchronisation ; le front lit le manifeste au build pour ses routes et sa navigation.
@@ -128,6 +135,15 @@ La sélection porte sur une seule collection active et les publications jusqu’
 aujourd’hui inclus, calculé par l’API à Paris. Le hasard est appliqué en SQL ;
 aucune date vide n’est tirée. Une collection épuisée renvoie un tableau vide.
 
+Les collections `method` proposent à la place leur catalogue complet, y compris
+les méthodes dont la mise en avant est planifiée à une date future. Le tirage
+regroupe les rappels par titre et renvoie la première publication de chaque méthode
+comme référence stable. Une date exclue retire aussi les autres rappels de cette
+même méthode. La carte du jour et les archives gardent leurs dates exactes.
+Le cache navigateur conserve également ce catalogue sans le filtrer par la date
+du jour. La pile reconnaît une méthode par son titre pour éviter de présenter
+successivement deux rappels identiques. « Recommencer » ouvre un nouveau parcours.
+
 Les cartes proposent un balayage horizontal, des boutons et les flèches clavier
 lorsque la carte a le focus. Retour permet de relire le parcours courant. Les 30
 dernières dates vues par collection sont conservées sur cet appareil ; les dates
@@ -208,8 +224,9 @@ et la sortie animée.
 
 ## Raccourci sur l’écran d’accueil
 
-Le raccourci s’appelle « Smart Feed » ; le site conserve le nom « Chaque jour ». Son symbole généré associe un cerveau à un
-livre ouvert et reprend la palette du site. Le manifeste statique et les icônes
+Le raccourci s’appelle « Smart Feed » ; le site conserve le nom « Chaque jour ».
+Son symbole généré associe un cerveau à un livre ouvert et reprend la palette du
+site. La description du raccourci inclut les méthodes d’organisation. Le manifeste statique et les icônes
 sont dans `apps/web/public/`. Le manifeste résout ses chemins relativement à son
 URL et garde un identifiant stable. Le layout préfixe ses balises de métadonnées
 avec le même `NEXT_PUBLIC_BASE_PATH` que l’export Next.js. Aucun service worker ni

@@ -20,7 +20,9 @@ from app.db import Base
 
 class DailyCollection(Base):
     __tablename__ = "collections"
-    __table_args__ = (CheckConstraint("kind IN ('word', 'quote', 'riddle')", name="ck_kind"),)
+    __table_args__ = (
+        CheckConstraint("kind IN ('word', 'quote', 'riddle', 'method')", name="ck_kind"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     slug: Mapped[str] = mapped_column(String(100), unique=True)
