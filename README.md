@@ -2,10 +2,9 @@
 
 Une application de découvertes quotidiennes : mots français, citations et énigmes, avec consultation par date et archives. Monorepo léger inspiré de [gb](https://github.com/gbaratie/gb) et [kahin](https://github.com/gbaratie/kahin).
 
-Le kind `method` prépare une rubrique **Méthodes d’organisation** : cartes synthétiques
-avec étapes, exemple et piège à éviter dépliables. Le premier catalogue et ses rappels
-datés attendent la validation éditoriale avant activation. Voir
-[le contrat et l’activation](docs/content/organisation.md).
+La rubrique **Méthodes d’organisation** propose des cartes synthétiques avec étapes,
+exemple et piège à éviter dépliables. Neuf méthodes sont publiées du 5 au 31 décembre
+2026, avec un rappel tous les neuf jours. Voir [le contrat éditorial](docs/content/organisation.md).
 
 | Composant | Stack | Hébergement cible |
 | --- | --- | --- |

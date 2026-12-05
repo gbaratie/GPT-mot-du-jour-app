@@ -30,7 +30,7 @@ via un switch exhaustif. Aucun HTML éditorial n'est injecté.
 `pitfall` et `source`. Son renderer garde les étapes, l’exemple et le piège à éviter
 dans des volets indépendants, initialement repliés. La migration `0003_method_kind`
 étend la contrainte SQL sans modifier les publications existantes. La collection
-d’organisation reste en brouillon jusqu’à validation de son premier lot ; voir
+d’organisation contient neuf méthodes, reprises aux dates approuvées du 5 au 31 décembre 2026 ; voir
 [le contrat éditorial](content/organisation.md).
 
 La collection est déclarée dans le manifeste éditorial. L'API la lit depuis la base après

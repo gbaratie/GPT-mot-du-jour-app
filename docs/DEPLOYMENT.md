@@ -58,6 +58,11 @@ Pour préparer de nouveaux lots, exécuter `make feedback-report COLLECTION=<slu
 avec l’environnement de lecture autorisé. L’export ne contient aucun identifiant
 et ne doit pas être confondu avec les données d’une base de test.
 
+La rubrique **Méthodes d’organisation** nécessite aussi `0003_method_kind`.
+Le démarrage normal applique cette migration avant de synchroniser les 27 publications
+du 5 au 31 décembre 2026. Vérifier ensuite `/api/v1/collections/methodes-organisation`
+et `/api/v1/collections/methodes-organisation/entries/2026-12-05` avant la publication du front.
+
 ## GitHub Pages
 
 1. **Settings → Pages → Source** : choisir **GitHub Actions**.

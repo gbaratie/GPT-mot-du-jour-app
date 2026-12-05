@@ -2,11 +2,11 @@
 
 ## Contrat et ligne éditoriale
 
-Nouvelle rubrique prévue : **Méthodes d’organisation**, slug `methodes-organisation`,
+Rubrique active : **Méthodes d’organisation**, slug `methodes-organisation`,
 kind `method`, locale `fr-FR`, ordre 3. Public général, niveau découverte : organiser
 son calendrier, clarifier ses priorités et transformer ses projets en actions.
-Le support technique est prêt ; la déclaration dans le manifeste et les publications
-restent en brouillon dans `work/drafts/` jusqu’à validation explicite du premier lot.
+Le premier lot et ses rappels ont été explicitement approuvés le 5 décembre 2026.
+Les 27 publications et leur couverture sont versionnées dans `content/`.
 
 La carte montre un titre (100 caractères maximum) et une idée clé (240 maximum).
 Trois passages peuvent se déplier indépendamment :
@@ -32,7 +32,7 @@ pour éviter deux cartes qui enseignent la même chose sous des titres différen
 ## Répétitions et dates
 
 La demande autorise les rappels : un petit catalogue peut revenir à plusieurs dates.
-Le brouillon propose neuf sujets du 5 au 13 décembre 2026, repris du 14 au 22 puis
+Le lot approuvé contient neuf sujets du 5 au 13 décembre 2026, repris du 14 au 22 puis
 du 23 au 31. Chaque publication possède sa date absolue ; aucun cycle annuel ni
 calcul depuis l’horloge du navigateur. Les archives restent inchangées.
 
@@ -50,7 +50,23 @@ des autres dates. La découverte peut proposer un rappel d’un sujet déjà ren
 Après la fin de couverture, aucune carte n’est inventée : les archives restent
 accessibles et « Recommencer » permet de revoir les cartes disponibles.
 
-## Activation après validation éditoriale
+Le contrôle des neuf sujets distincts contre toutes les archives et entre eux ne
+signale aucun doublon. Le contrôle des 27 dates identifie seulement les reprises
+approuvées ci-dessous ; chaque rappel conserve exactement le même payload.
+
+| Dates de décembre 2026 | Méthode |
+| --- | --- |
+| 5, 14, 23 | Les blocs de temps |
+| 6, 15, 24 | La matrice d’Eisenhower |
+| 7, 16, 25 | La prochaine action |
+| 8, 17, 26 | La méthode Pomodoro |
+| 9, 18, 27 | La règle des deux minutes |
+| 10, 19, 28 | Le regroupement des tâches |
+| 11, 20, 29 | La revue hebdomadaire |
+| 12, 21, 30 | Les marges dans le calendrier |
+| 13, 22, 31 | Les trois priorités du jour |
+
+## Ajouts suivants et mise en ligne
 
 1. Relire le lot approuvé, les archives et les contrôles de doublons.
 2. Ajouter la déclaration et sa couverture exacte dans `content/collections.json`,
