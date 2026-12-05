@@ -64,13 +64,13 @@ def test_repository_content_valid_and_legacy_year_complete():
 
     # Keep the requested replay through the last published day at editorial cutover.
     for day, payload in words.items():
-        if date(2026, 11, 5) <= day <= date(2026, 12, 3):
+        if date(2026, 11, 5) <= day <= date(2026, 12, 5):
             assert payload == words[day.replace(year=2025)]
 
     archived_terms = {
         payload["term"].casefold() for day, payload in words.items() if day.year == 2025
     }
-    updated_days = [date(2026, 12, n) for n in range(4, 32)]
+    updated_days = [date(2026, 12, n) for n in range(6, 32)]
     new_terms = {words[day]["term"].casefold() for day in updated_days}
     assert len(new_terms) == len(updated_days)
     assert new_terms.isdisjoint(archived_terms)
