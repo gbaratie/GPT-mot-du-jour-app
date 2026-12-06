@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -31,11 +31,21 @@ def check_method_catalog(api_url: str, origin: str, slug: str):
             expected[title] = min(expected.get(title, day), day)
     for attempt in range(12):
         try:
-            body, _ = fetch(f"{api_url}/api/v1/collections/{slug}/discover?limit=20", origin)
-            entries = json.loads(body)
+            entries = []
+            endpoint = f"{api_url}/api/v1/collections/{slug}/discover"
+            while len(entries) < len(expected):
+                params = [("limit", 20)] + [
+                    ("exclude", entry["publication_date"]) for entry in entries
+                ]
+                body, _ = fetch(f"{endpoint}?{urlencode(params)}", origin)
+                batch = json.loads(body)
+                assert len(batch) == min(20, len(expected) - len(entries)), (
+                    "Catalogue des méthodes incomplet ou rappels dupliqués"
+                )
+                entries.extend(batch)
             titles = {entry["payload"]["title"] for entry in entries}
-            assert len(entries) == len(titles) == min(20, len(expected)), (
-                "Catalogue des méthodes incomplet ou rappels dupliqués"
+            assert len(entries) == len(titles) and titles == expected.keys(), (
+                "Titres de méthodes manquants ou dupliqués"
             )
             assert all(
                 entry["collection_slug"] == slug

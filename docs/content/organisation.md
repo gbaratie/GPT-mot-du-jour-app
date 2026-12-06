@@ -4,9 +4,9 @@
 
 Rubrique active : **Méthodes d’organisation**, slug `methodes-organisation`,
 kind `method`, locale `fr-FR`, ordre 3. Public général, niveau découverte : organiser
-son calendrier, clarifier ses priorités et transformer ses projets en actions.
+son temps, clarifier ses priorités, coopérer en équipe et résoudre des problèmes.
 Le premier lot et ses rappels ont été explicitement approuvés le 5 décembre 2026.
-Les 27 publications et leur couverture sont versionnées dans `content/`.
+Les 27 publications de décembre 2026 et les 21 nouvelles cartes du 1er au 21 janvier 2027 sont versionnées dans `content/`.
 
 La carte montre un titre (100 caractères maximum) et une idée clé (240 maximum).
 Trois passages peuvent se déplier indépendamment :
@@ -44,7 +44,7 @@ ordinaire de doublons et `add_entry.py` continuent à refuser les répétitions
 accidentelles ; les reprises autorisées se préparent en lot, comme pour les mots
 2026. `make validate` conserve tous ses contrôles de schéma, dates et couverture.
 
-Les neuf méthodes sont parcourables immédiatement par balayage, indépendamment de
+Les méthodes sont parcourables immédiatement par balayage, indépendamment de
 la date prévue pour leur mise en avant. La découverte propose une seule carte par
 titre, référencée à sa première date. Les rappels suivants ne multiplient pas les
 cartes du catalogue ; exclure un rappel déjà vu exclut aussi sa méthode.
@@ -69,11 +69,19 @@ approuvées ci-dessous ; chaque rappel conserve exactement le même payload.
 | 12, 21, 30 | Les marges dans le calendrier |
 | 13, 22, 31 | Les trois priorités du jour |
 
+## Janvier 2027
+
+Le lot ajoute 21 titres distincts, sans rappel ni remplacement de décembre :
+organisation personnelle et d’équipe (1–6), Double Diamant (7), SAFe (8–12),
+design thinking (13–15), méthodes agiles (16–18) et gestion du temps (19–21).
+Le catalogue atteint 30 titres. Après le 21 janvier, le catalogue reste
+consultable, même sans carte du jour programmée.
+
 ## Ajouts suivants et mise en ligne
 
 1. Relire le lot approuvé, les archives et les contrôles de doublons.
 2. Ajouter la déclaration et sa couverture exacte dans `content/collections.json`,
-   puis les publications dans `content/methodes-organisation/2026.json`.
+   puis les publications dans `content/methodes-organisation/<année>.json`.
 3. Exécuter `make schemas`, `make validate`, `make check`, `make test`, `make build`
    et vérifier l’export `/methodes-organisation/` sous le basePath du dépôt.
 4. Pour une mise en ligne demandée, appliquer d’abord `0003_method_kind`, synchroniser

@@ -1,0 +1,318 @@
+[
+  {
+    "publication_date": "2027-01-01",
+    "payload": {
+      "title": "Inbox Zero",
+      "summary": "Traiter chaque mail pour décider de sa suite, plutôt que le relire plusieurs fois.",
+      "steps": [
+        "Ouvrez la boîte à un moment choisi et identifiez ce que chaque mail attend de vous.",
+        "Répondez si c’est rapide ; sinon notez, déléguez ou planifiez l’action.",
+        "Archivez le message traité pour faire ressortir ceux qui demandent encore une décision."
+      ],
+      "example": "Un mail demande une synthèse vendredi. Créez une tâche datée, puis archivez le mail.",
+      "pitfall": "Viser une boîte vide à tout prix. Le gain vient des décisions prises, pas du compteur.",
+      "source": "Merlin Mann, Inbox Zero: Action-Based Email — https://speakerdeck.com/merlinmann/inbox-zero-action-based-email"
+    }
+  },
+  {
+    "publication_date": "2027-01-02",
+    "payload": {
+      "title": "Getting Things Done (GTD)",
+      "summary": "Faire sortir ses engagements de sa tête et les retrouver dans un système qu’on consulte.",
+      "steps": [
+        "Capturez au même endroit les engagements qui vous reviennent en tête.",
+        "Clarifiez chacun : action, projet, élément en attente ou simple référence. Rangez-le au bon endroit.",
+        "Relisez vos listes régulièrement pour les tenir à jour et décider quoi faire."
+      ],
+      "example": "« Préparer le comité » devient un projet. Vous notez une action pour vous, le chiffre attendu d’une collègue et la date du comité.",
+      "pitfall": "Créer un système complexe qu’on ne relit jamais.",
+      "source": "David Allen Company, What is GTD? — https://gettingthingsdone.com/what-is-gtd/"
+    }
+  },
+  {
+    "publication_date": "2027-01-03",
+    "payload": {
+      "title": "La liste des actions en attente (Waiting For)",
+      "summary": "Savoir ce qu’on attend des autres et quand relancer sans devoir s’en souvenir.",
+      "steps": [
+        "Notez le livrable, le nom de la personne et la date convenue.",
+        "Fixez une date de relance et consultez la liste aux moments prévus.",
+        "Retirez l’entrée quand la réponse est arrivée ou que le besoin a disparu."
+      ],
+      "example": "Estimation du budget attendue jeudi. Si rien n’arrive, une relance vendredi matin est déjà notée.",
+      "pitfall": "Tenir une liste sans date de relance : elle devient vite un cimetière de demandes.",
+      "source": "David Allen Company, How Do You Get People to Do What They Said They Would Do? — https://gettingthingsdone.com/2012/02/how-do-you-get-people-to-do-what-they-said-they-would-do/"
+    }
+  },
+  {
+    "publication_date": "2027-01-04",
+    "payload": {
+      "title": "Le Second Brain",
+      "summary": "Conserver les idées et apprentissages utiles de façon à les retrouver quand on en a besoin.",
+      "steps": [
+        "Capturez une idée qui pourrait servir à un projet.",
+        "Résumez-la en une phrase et classez-la là où vous penserez à la chercher.",
+        "Réutilisez-la dans un document, une décision ou une action."
+      ],
+      "example": "Après un projet, notez les deux questions qui ont révélé un malentendu. Ressortez-les lors du cadrage suivant.",
+      "pitfall": "Accumuler des liens sans écrire ce qu’ils vous apprennent.",
+      "source": "Tiago Forte, Building a Second Brain"
+    }
+  },
+  {
+    "publication_date": "2027-01-05",
+    "payload": {
+      "title": "Le journal des décisions (Decision Log)",
+      "summary": "Garder une trace de ce qui a été décidé, pourquoi, et à quelle condition on y reviendra.",
+      "steps": [
+        "Notez la décision, la date et la personne qui tranche.",
+        "Résumez le contexte et la principale alternative écartée.",
+        "Indiquez le signal qui justifierait de revoir la décision."
+      ],
+      "example": "L’équipe passe au point hebdomadaire pour alléger les réunions. Elle reviendra sur ce choix si les blocages remontent trop tard.",
+      "pitfall": "Écrire un compte rendu entier au lieu de consigner le choix et sa raison.",
+      "source": "Atlassian Team Playbook, DACI — https://www.atlassian.com/team-playbook/plays/daci"
+    }
+  },
+  {
+    "publication_date": "2027-01-06",
+    "payload": {
+      "title": "Les réunions utiles (Meeting Hygiene)",
+      "summary": "Donner à chaque réunion un résultat attendu et faire ressortir qui fait quoi ensuite.",
+      "steps": [
+        "Annoncez l’objectif et partagez les éléments à lire en amont.",
+        "Invitez les personnes qui peuvent contribuer ou décider.",
+        "Terminez en relisant les décisions et les actions, chacune avec un responsable et une échéance."
+      ],
+      "example": "Pour choisir une date d’atelier, comparez deux créneaux. En sortant, tout le monde sait qui confirme la salle et pour quand.",
+      "pitfall": "Faire une réunion quand un message suffit, ou la finir avec « on se tient au courant ».",
+      "source": "GitLab Handbook, Live Doc Meetings — https://handbook.gitlab.com/handbook/company/culture/all-remote/live-doc-meetings/"
+    }
+  },
+  {
+    "publication_date": "2027-01-07",
+    "payload": {
+      "title": "Le Double Diamant",
+      "summary": "Explorer puis cadrer le bon problème, avant d’imaginer plusieurs solutions et de les tester.",
+      "steps": [
+        "Observez la situation et écoutez les personnes concernées.",
+        "Reformulez le problème à partir de ce que vous avez appris.",
+        "Imaginez plusieurs réponses au problème retenu.",
+        "Testez-les à petite échelle et revenez au cadrage si les résultats contredisent votre hypothèse."
+      ],
+      "example": "Pour améliorer les passations entre équipes, repérez d’abord où l’information se perd, puis testez deux formats avec une seule équipe.",
+      "pitfall": "Traiter les quatre étapes comme un plan figé ou choisir la solution avant d’enquêter.",
+      "source": "Design Council, The Double Diamond — https://www.designcouncil.org.uk/resources/the-double-diamond/"
+    }
+  },
+  {
+    "publication_date": "2027-01-08",
+    "payload": {
+      "title": "Aligner plusieurs équipes (PI Planning)",
+      "summary": "Construire un plan commun à partir des objectifs, des capacités et des dépendances de chaque équipe.",
+      "steps": [
+        "Présentez les résultats attendus pour la prochaine période de planification.",
+        "Laissez chaque équipe proposer un plan réaliste selon sa capacité, puis confrontez les plans.",
+        "Rendez visibles les dépendances, les risques et les désaccords avant de confirmer les objectifs."
+      ],
+      "example": "Produit, données et support alignent leur plan sur un pilote commun et réservent un créneau pour tester de bout en bout.",
+      "pitfall": "Présenter un plan déjà bouclé : les équipes ne peuvent plus révéler les hypothèses fragiles.",
+      "source": "Scaled Agile, PI Planning — https://framework.scaledagile.com/pi-planning"
+    }
+  },
+  {
+    "publication_date": "2027-01-09",
+    "payload": {
+      "title": "Cartographier les dépendances entre équipes",
+      "summary": "Afficher qui attend quoi de qui, à quelle date, avant que l’attente ne bloque la livraison.",
+      "steps": [
+        "Pour chaque livrable, notez le prérequis, l’équipe qui le fournit et l’équipe qui l’attend.",
+        "Placez la date de besoin et faites-la confirmer des deux côtés.",
+        "Lorsque la date bouge, convenez d’un ajustement commun ou d’une solution de repli."
+      ],
+      "example": "Le front a besoin d’un contrat d’API mardi, pas du service complet. Un exemple validé permet d’avancer pendant que l’API se construit.",
+      "pitfall": "Dessiner des flèches sans responsable, date ou décision attendue.",
+      "source": "Scaled Agile, PI Planning — https://framework.scaledagile.com/pi-planning"
+    }
+  },
+  {
+    "publication_date": "2027-01-10",
+    "payload": {
+      "title": "Prioriser selon le coût du retard (WSJF)",
+      "summary": "Comparer ce qu’on perd à attendre avec la taille relative des travaux à réaliser.",
+      "steps": [
+        "Estimez le coût relatif du retard : valeur, sensibilité au délai et réduction du risque ou opportunité.",
+        "Estimez la taille relative des travaux sur une échelle commune.",
+        "Divisez le premier score par le second ; discutez des hypothèses avant de choisir l’ordre."
+      ],
+      "example": "Un correctif estimé à 8 en coût du retard et 2 en taille obtient 4. Une amélioration à 12 et 6 obtient 2 : le correctif passe devant, toutes choses égales par ailleurs.",
+      "pitfall": "Faire passer un score approximatif pour une mesure exacte.",
+      "source": "Scaled Agile, Weighted Shortest Job First — https://framework.scaledagile.com/wsjf"
+    }
+  },
+  {
+    "publication_date": "2027-01-11",
+    "payload": {
+      "title": "Traiter les risques avec ROAM",
+      "summary": "Sortir d’une simple liste de risques en décidant du traitement de chacun.",
+      "steps": [
+        "Reformulez chaque risque en précisant l’incertitude et sa conséquence.",
+        "Classez-le : résolu, confié à un responsable, accepté ou atténué par une action.",
+        "Pour les risques à suivre, notez la prochaine action et une date de revue."
+      ],
+      "example": "Un accès externe peut arriver en retard. Une personne porte la relance ; un jeu de données factice réduit l’impact si le délai glisse.",
+      "pitfall": "Considérer qu’un risque a disparu parce qu’un responsable a été nommé.",
+      "source": "Scaled Agile, glossaire SAFe 5.0 (ROAM) — https://v3.scaledagileframework.com/wp-content/uploads/2020/01/SAFe5Glossary-English.pdf"
+    }
+  },
+  {
+    "publication_date": "2027-01-12",
+    "payload": {
+      "title": "Inspecter et adapter (Inspect & Adapt)",
+      "summary": "À la fin d’un cycle, regarder ce qui fonctionne vraiment et choisir une amélioration à tester.",
+      "steps": [
+        "Montrez le résultat intégré et examinez les données et retours du cycle.",
+        "Choisissez un problème récurrent et cherchez les causes, plutôt que les coupables.",
+        "Ajoutez une amélioration au plan suivant, avec un responsable et un critère d’évaluation."
+      ],
+      "example": "Les validations tardives ralentissent les mises en service. L’équipe teste une revue en amont et compare le délai d’attente au cycle suivant.",
+      "pitfall": "Faire une liste de constats sans décider d’une expérience concrète.",
+      "source": "Scaled Agile, Inspect and Adapt — https://framework.scaledagile.com/inspect-and-adapt"
+    }
+  },
+  {
+    "publication_date": "2027-01-13",
+    "payload": {
+      "title": "Mener un entretien utilisateur sans orienter les réponses",
+      "summary": "Comprendre ce que la personne fait réellement avant de lui suggérer une solution.",
+      "steps": [
+        "Demandez à la personne de raconter un épisode récent et concret.",
+        "Relancez sur ce qu’elle a fait, ce qui l’a surprise et ce qui l’a bloquée.",
+        "Séparez ce qu’elle a dit de vos interprétations juste après l’entretien."
+      ],
+      "example": "Au lieu de demander « Ce tableau est-il trop compliqué ? », demandez « Racontez-moi la dernière fois où vous avez cherché ce chiffre. »",
+      "pitfall": "Transformer l’entretien en démonstration ou demander si une idée plaît trop tôt.",
+      "source": "Stanford d.school, Design Thinking Bootleg — https://dschool.stanford.edu/tools/design-thinking-bootleg"
+    }
+  },
+  {
+    "publication_date": "2027-01-14",
+    "payload": {
+      "title": "Reformuler le problème avec « Comment pourrions-nous… ? »",
+      "summary": "Transformer un constat précis en une question qui ouvre plusieurs pistes de solution.",
+      "steps": [
+        "Partez d’un besoin observé et identifiez le public concerné.",
+        "Formulez une question ouverte, sans y glisser votre solution préférée.",
+        "Vérifiez qu’elle est assez précise pour générer des idées utiles et assez ouverte pour en produire plusieurs."
+      ],
+      "example": "Remplacez « Comment créer un tableau de bord ? » par « Comment aider l’équipe d’astreinte à repérer plus tôt les incidents importants ? »",
+      "pitfall": "Poser une question si large qu’elle ne guide rien, ou si fermée qu’elle impose déjà un outil.",
+      "source": "Stanford d.school, Design Thinking Bootleg — https://dschool.stanford.edu/tools/design-thinking-bootleg"
+    }
+  },
+  {
+    "publication_date": "2027-01-15",
+    "payload": {
+      "title": "Tester un prototype avant de construire",
+      "summary": "Fabriquer juste assez pour observer si une idée aide vraiment dans une situation réelle.",
+      "steps": [
+        "Choisissez l’hypothèse la plus incertaine.",
+        "Créez un prototype simple et donnez une tâche à une personne concernée, sans lui montrer comment faire.",
+        "Observez où elle hésite, puis modifiez ou abandonnez la piste avant d’investir davantage."
+      ],
+      "example": "Imprimez deux versions d’un formulaire et observez si une personne trouve seule à quel endroit déclarer une erreur.",
+      "pitfall": "Demander seulement « Vous aimez ? » au lieu d’observer la réalisation d’une tâche.",
+      "source": "Stanford d.school, Design Thinking Bootleg — https://dschool.stanford.edu/tools/design-thinking-bootleg"
+    }
+  },
+  {
+    "publication_date": "2027-01-16",
+    "payload": {
+      "title": "Découper une fonctionnalité en petits livrables utiles",
+      "summary": "Livrer un premier résultat utilisable, plutôt que des briques techniques qui ne fonctionnent qu’à la fin.",
+      "steps": [
+        "Notez le geste que la personne doit pouvoir accomplir et le résultat qu’elle attend.",
+        "Choisissez le cas le plus simple qui a déjà de la valeur.",
+        "Gardez les variantes pour plus tard et vérifiez le premier parcours de bout en bout."
+      ],
+      "example": "Pour un export, commencez par permettre de télécharger une vue filtrée en CSV, puis ajoutez les options de format.",
+      "pitfall": "Découper uniquement par couche : interface, API et base peuvent avancer sans que personne ne puisse encore exporter.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2027-01-17",
+    "payload": {
+      "title": "Limiter le travail en cours",
+      "summary": "Réduire le nombre de tâches ouvertes pour aider l’équipe à finir avant de lancer autre chose.",
+      "steps": [
+        "Rendez visibles les tâches démarrées et non terminées.",
+        "Fixez une limite explicite pour une étape, puis convenez de quoi faire quand elle est atteinte.",
+        "Aidez à finir ou à débloquer une tâche avant d’en ouvrir une autre ; ajustez la limite selon les résultats."
+      ],
+      "example": "La colonne « À relire » a atteint trois tâches. Au lieu d’en lancer une quatrième, une collègue aide à relire le plus ancien élément.",
+      "pitfall": "Utiliser la limite pour mesurer la performance d’une personne.",
+      "source": "The Kanban Guide — https://kanbanguides.org/the-kanban-guide/"
+    }
+  },
+  {
+    "publication_date": "2027-01-18",
+    "payload": {
+      "title": "Définir ensemble ce que « terminé » veut dire",
+      "summary": "Partager les critères de qualité qui doivent être remplis avant d’appeler un travail terminé.",
+      "steps": [
+        "Identifiez ce qui doit être vrai pour que le résultat soit réellement utilisable.",
+        "Écrivez quelques critères observables et utilisez-les pour examiner les prochains livrables.",
+        "Revoyez les critères si les mêmes défauts se glissent malgré tout."
+      ],
+      "example": "Pour une évolution web : revue faite, tests essentiels réussis et parcours vérifié sur mobile. « Ça tourne chez moi » ne suffit plus.",
+      "pitfall": "Confondre les critères communs de qualité avec les attentes propres à une fonctionnalité.",
+      "source": "Schwaber et Sutherland, Guide Scrum — https://scrumguides.org/scrum-guide.html"
+    }
+  },
+  {
+    "publication_date": "2027-01-19",
+    "payload": {
+      "title": "Auditer une semaine pour voir où part son temps",
+      "summary": "Comparer son emploi du temps réel à ce qu’on pensait faire pour choisir un changement utile.",
+      "steps": [
+        "Pendant une semaine, notez par grandes catégories ce à quoi vous consacrez réellement votre temps.",
+        "Repérez une activité nécessaire mais trop coûteuse et une priorité qui manque de place.",
+        "Testez un seul ajustement la semaine suivante et observez l’effet."
+      ],
+      "example": "Vous découvrez que le suivi de trois projets occupe cinq heures de réunions. Essayez de remplacer un point d’information par un écrit court.",
+      "pitfall": "Chercher la précision à la minute ou juger une semaine atypique comme si elle était représentative.",
+      "source": "Laura Vanderkam, 168 Hours: You Have More Time Than You Think"
+    }
+  },
+  {
+    "publication_date": "2027-01-20",
+    "payload": {
+      "title": "Planifier à rebours depuis une échéance",
+      "summary": "Partir de la date finale pour placer les jalons, les validations et le premier pas.",
+      "steps": [
+        "Fixez la date de livraison et listez ce qui doit être prêt juste avant.",
+        "Remontez jusqu’au démarrage en comptant les délais de réponse et les jours ouvrés.",
+        "Placez les jalons au calendrier et renégociez le périmètre si le plan ne tient pas."
+      ],
+      "example": "Le dossier part vendredi. Il faut une relecture jeudi, des chiffres mercredi et une première version mardi. La demande de chiffres part lundi.",
+      "pitfall": "Oublier les délais qui ne dépendent pas de vous.",
+      "source": null
+    }
+  },
+  {
+    "publication_date": "2027-01-21",
+    "payload": {
+      "title": "Clôturer sa journée sans garder les tâches en tête",
+      "summary": "Finir la journée avec une liste fiable à reprendre demain, plutôt qu’une série de rappels mentaux.",
+      "steps": [
+        "Notez les sujets encore ouverts dans le système que vous consultez.",
+        "Décidez pour chacun de la prochaine action ou du moment où vous y reviendrez.",
+        "Repérez le premier geste de demain, puis fermez les outils de travail."
+      ],
+      "example": "Avant de partir, placez la relance au calendrier et laissez une note : « Demain, ouvrir le brouillon et compléter les chiffres du tableau 2. »",
+      "pitfall": "Transformer ces quelques minutes en une nouvelle session de travail.",
+      "source": "Cal Newport, Deep Work"
+    }
+  }
+]
