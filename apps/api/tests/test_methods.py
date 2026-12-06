@@ -95,9 +95,18 @@ def test_methods_today_history_discovery_and_explicit_repetition(methods):
     assert methods.get("/api/v1/collections/test-methods/entries/2027-01-01").status_code == 404
 
 
-@pytest.mark.parametrize("day", [date(2026, 12, 5), date(2026, 12, 14), date(2027, 1, 1)])
+@pytest.mark.parametrize(
+    ("day", "title"),
+    [
+        (date(2026, 12, 5), "Les blocs de temps"),
+        (date(2026, 12, 14), "Les blocs de temps"),
+        (date(2027, 1, 1), "Inbox Zero"),
+        (date(2027, 1, 21), "Clôturer sa journée sans garder les tâches en tête"),
+        (date(2027, 1, 22), None),
+    ],
+)
 def test_full_method_catalog_is_browsable_from_day_one_without_duplicate_reminders(
-    client, database, day
+    client, database, day, title
 ):
     definition, rows = next(
         (definition, rows)
@@ -115,13 +124,30 @@ def test_full_method_catalog_is_browsable_from_day_one_without_duplicate_reminde
     response = client.get(f"{path}/discover?limit=20")
     assert response.status_code == 200
     catalog = response.json()
-    assert len(catalog) == 9
-    assert len({entry["payload"]["title"] for entry in catalog}) == 9
+    assert len(catalog) == 20
+    rest = client.get(
+        f"{path}/discover",
+        params={"limit": 20, "exclude": [entry["publication_date"] for entry in catalog]},
+    ).json()
+    assert len(rest) == 10
+    catalog += rest
+    assert len({entry["payload"]["title"] for entry in catalog}) == 30
     assert {entry["publication_date"] for entry in catalog} == {
         f"2026-12-{n:02d}" for n in range(5, 14)
-    }
-    excluded = client.get(f"{path}/discover?limit=20&exclude=2026-12-14").json()
-    assert len(excluded) == 8
+    } | {f"2027-01-{n:02d}" for n in range(1, 22)}
+    excluded = client.get(
+        f"{path}/discover",
+        params={
+            "limit": 20,
+            "exclude": ["2026-12-14"]
+            + [
+                entry["publication_date"]
+                for entry in catalog
+                if entry["publication_date"] >= "2027-01-12"
+            ],
+        },
+    ).json()
+    assert len(excluded) == 19
     assert "Les blocs de temps" not in {entry["payload"]["title"] for entry in excluded}
     assert len(client.get(f"{path}/discover?limit=2").json()) == 2
     exhausted = client.get(
@@ -129,11 +155,12 @@ def test_full_method_catalog_is_browsable_from_day_one_without_duplicate_reminde
     )
     assert exhausted.json() == []
     today = client.get(f"{path}/today")
-    if day.year == 2026:
-        assert today.json()["publication_date"] == str(day)
-        assert today.json()["payload"]["title"] == "Les blocs de temps"
-    else:
+    if title is None:
         assert today.status_code == 404
+    else:
+        assert today.status_code == 200
+        assert today.json()["publication_date"] == str(day)
+        assert today.json()["payload"]["title"] == title
     # Other collections retain the publication-date cutoff.
     client.app.dependency_overrides[get_today] = lambda: date(2026, 1, 1)
     words = client.get("/api/v1/collections/mot-du-jour/discover").json()

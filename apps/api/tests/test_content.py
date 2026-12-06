@@ -86,12 +86,25 @@ def test_repository_content_valid_and_legacy_year_complete():
 
     methods, rows = content[3]
     assert methods.slug == "methodes-organisation"
-    assert len(rows) == 27
-    assert [row["publication_date"] for row in rows] == [date(2026, 12, n) for n in range(5, 32)]
-    assert len({row["payload"]["title"] for row in rows}) == 9
+    december = [row for row in rows if row["publication_date"].year == 2026]
+    january_methods = [row for row in rows if row["publication_date"].year == 2027]
+    assert len(rows) == 48
+    assert len({row["payload"]["title"] for row in rows}) == 30
+    assert [row["publication_date"] for row in january_methods] == [
+        date(2027, 1, n) for n in range(1, 22)
+    ]
+    assert len(december) == 27
+    assert [row["publication_date"] for row in december] == [
+        date(2026, 12, n) for n in range(5, 32)
+    ]
+    assert len({row["payload"]["title"] for row in december}) == 9
     # The approved reminders repeat exactly, without changing their first publication.
     for index in range(9):
-        assert rows[index]["payload"] == rows[index + 9]["payload"] == rows[index + 18]["payload"]
+        assert (
+            december[index]["payload"]
+            == december[index + 9]["payload"]
+            == december[index + 18]["payload"]
+        )
 
 
 @pytest.mark.parametrize(
@@ -231,9 +244,15 @@ def test_postgres_migration_and_sync():
         )
         repository = CollectionRepository(session)
         catalog = repository.discover_methods(methods.id, [], 20)
-        assert len(catalog) == 9
-        assert len({entry.payload["title"] for entry in catalog}) == 9
-        assert len(repository.discover_methods(methods.id, [date(2026, 12, 14)], 20)) == 8
+        assert len(catalog) == 20
+        rest = repository.discover_methods(
+            methods.id, [entry.publication_date for entry in catalog], 20
+        )
+        assert len(rest) == 10
+        assert len({entry.payload["title"] for entry in catalog + rest}) == 30
+        excluded = repository.discover_methods(methods.id, [date(2026, 12, 14)], 30)
+        assert len(excluded) == 29
+        assert "Les blocs de temps" not in {entry.payload["title"] for entry in excluded}
         entry = session.scalar(select(DailyEntry).order_by(DailyEntry.id))
         feedback = FeedbackRepository(session)
         feedback.save(entry.id, "1" * 64, "like")

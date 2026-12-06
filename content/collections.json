@@ -63,7 +63,7 @@
   {
     "slug": "methodes-organisation",
     "name": "Méthodes d’organisation",
-    "description": "Des méthodes courtes pour organiser son calendrier, ses priorités et ses actions, à relire et à pratiquer.",
+    "description": "Des méthodes courtes pour organiser son temps, mieux travailler en équipe et résoudre des problèmes.",
     "kind": "method",
     "locale": "fr-FR",
     "active": true,
@@ -72,6 +72,10 @@
       {
         "start": "2026-12-05",
         "end": "2026-12-31"
+      },
+      {
+        "start": "2027-01-01",
+        "end": "2027-01-21"
       }
     ]
   }
