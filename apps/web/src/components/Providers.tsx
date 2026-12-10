@@ -1,6 +1,7 @@
 "use client";
 
 import NetworkNotice from "./NetworkNotice";
+import OfflinePreparation from "./OfflinePreparation";
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 
 const theme = createTheme({
@@ -44,6 +45,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <CssBaseline enableColorScheme />
       {children}
       <NetworkNotice />
+      <OfflinePreparation />
     </ThemeProvider>
   );
 }

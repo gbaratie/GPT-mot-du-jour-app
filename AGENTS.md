@@ -33,6 +33,6 @@ Pour une refonte du front ou un travail d’ergonomie mobile/ordinateur, lire
 
 Pour le nom ou l’icône du raccourci web sur écran d’accueil, utiliser
 `.agents/skills/web-app-identity/SKILL.md` (version dans `skills.lock.json`).
-Le nom actuel du site est « Chaque jour ». Pour ce projet, vérifier les métadonnées
+Le nom actuel du site est « Smart Feed ». Pour ce projet, vérifier les métadonnées
 Next.js dans `apps/web/src/app/layout.tsx` et le préfixe d’export GitHub Pages
 `/GPT-mot-du-jour-app/` pour le manifeste, les icônes et les pages internes.

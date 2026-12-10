@@ -40,6 +40,31 @@ def test_today_bundle_has_typed_payloads(client):
     assert body["items"][1]["entry"]["kind"] == "quote"
 
 
+def test_schedule_includes_today_and_next_seven_calendar_days(client):
+    client.app.dependency_overrides[get_today] = lambda: date(2025, 12, 31)
+    response = client.get("/api/v1/schedule")
+    assert response.status_code == 200
+    days = response.json()["days"]
+    assert [item["date"] for item in days] == [
+        "2025-12-31",
+        "2026-01-01",
+        "2026-01-02",
+        "2026-01-03",
+        "2026-01-04",
+        "2026-01-05",
+        "2026-01-06",
+        "2026-01-07",
+    ]
+    assert days[0] == client.get("/api/v1/today").json()
+    assert [item["collection"]["slug"] for item in days[2]["items"]] == [
+        "mot-du-jour",
+        "citation-du-jour",
+    ]
+    assert days[2]["items"][0]["entry"]["payload"]["term"] == "Demain"
+    assert days[2]["items"][1]["entry"] is None
+    assert all(item["entry"] is None for item in days[-1]["items"])
+
+
 def test_history_crosses_year_and_excludes_today_and_future(client):
     body = client.get("/api/v1/collections/mot-du-jour/entries").json()
     assert [entry["publication_date"] for entry in body] == ["2025-12-31", "2025-12-30"]

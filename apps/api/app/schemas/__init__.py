@@ -62,3 +62,7 @@ class TodayItem(BaseModel):
 class TodayRead(BaseModel):
     date: date
     items: list[TodayItem]
+
+
+class ScheduleRead(BaseModel):
+    days: list[TodayRead] = Field(min_length=8, max_length=8)

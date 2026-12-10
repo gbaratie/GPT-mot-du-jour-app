@@ -17,11 +17,13 @@ export const viewport: Viewport = {
 // Metadata URLs are not Next.js navigational links; include the export prefix.
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 
+const appName = "Smart Feed";
+
 export const metadata: Metadata = {
-  title: { default: "Chaque jour · Mot du jour", template: "%s · Chaque jour" },
+  title: { default: appName, template: `%s · ${appName}` },
   description: "Mots, énigmes, citations et méthodes d’organisation à découvrir chaque jour.",
-  applicationName: "Smart Feed",
-  appleWebApp: { capable: true, title: "Smart Feed" },
+  applicationName: appName,
+  appleWebApp: { capable: true, title: appName },
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: [
@@ -68,7 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       minHeight: 44,
                     }}
                   >
-                    Chaque jour<span style={{ color: "#7c9ce0" }}>.</span>
+                    {appName}
+                    <span aria-hidden="true" style={{ color: "#7c9ce0" }}>
+                      .
+                    </span>
                   </Link>
                   <Stack
                     className="site-header-actions"

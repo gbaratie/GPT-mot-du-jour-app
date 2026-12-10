@@ -11,6 +11,7 @@ import {
 import type { DailyEntry, TodayResponse, Feedback, FeedbackVote } from "./types";
 import { readerId } from "../reader";
 import { discoveryIdentity } from "../discovery";
+import { refreshSchedule, scheduledDay } from "./schedule";
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 type ReadOptions = { fallback?: boolean };
@@ -33,6 +34,28 @@ function readResponse<T>(path: string, maxAge: number): T | undefined {
           value.collection_slug === slug &&
           (resource !== "entries" || value.publication_date === day);
   return valid ? (value as T) : undefined;
+}
+
+function cachedToday(): TodayResponse | undefined {
+  const snapshot = readResponse<TodayResponse>("/today", cacheAge);
+  const planned = scheduledDay(API_URL);
+  return planned && (!snapshot || planned.date > snapshot.date) ? planned : snapshot;
+}
+
+function readOffline<T>(path: string): T | undefined {
+  if (path === "/today") return cachedToday() as T | undefined;
+  const saved = readResponse<T>(path, cacheAge);
+  const match = /^\/collections\/([^/]+)\/(?:entries\/(\d{4}-\d{2}-\d{2})|(today))$/.exec(path);
+  if (!match) return saved;
+  const [, encodedSlug, date] = match;
+  const slug = decodeURIComponent(encodedSlug);
+  if (date && saved !== undefined) return saved;
+  const planned = date ? scheduledDay(API_URL, date) : cachedToday();
+  const item = planned?.items.find(({ collection }) => collection.slug === slug);
+  if (item && !(saved && isDailyEntry(saved) && saved.publication_date > planned!.date)) {
+    return (item.entry ?? undefined) as T | undefined;
+  }
+  return saved;
 }
 
 function discoveryPool(slug: string): DailyEntry[] {
@@ -101,8 +124,7 @@ async function get<T>(
     return value;
   } catch (error) {
     if (signal?.aborted || (error instanceof ApiError && error.status < 500)) throw error;
-    const stale =
-      random || options.fallback === false ? undefined : readResponse<T>(path, cacheAge);
+    const stale = random || options.fallback === false ? undefined : readOffline<T>(path);
     if (stale !== undefined) {
       if (typeof window !== "undefined") window.dispatchEvent(new Event("daily-offline-cache"));
       return stale;
@@ -150,15 +172,9 @@ const feedbackPath = (slug: string, day: string) =>
   `/collections/${encodeURIComponent(slug)}/entries/${encodeURIComponent(day)}/feedback`;
 
 export const api = {
-  cachedToday: () => readResponse<TodayResponse>("/today", cacheAge),
-  cachedEntry: (slug: string, day: string | null) => {
-    if (day) return readResponse<DailyEntry>(entryPath(slug, day), cacheAge);
-    const today = readResponse<TodayResponse>("/today", cacheAge);
-    const item = today?.items.find(({ collection }) => collection.slug === slug);
-    const entry = readResponse<DailyEntry>(entryPath(slug, null), cacheAge);
-    if (entry && (!today || entry.publication_date > today.date)) return entry;
-    return today ? (item?.entry ?? undefined) : entry;
-  },
+  cachedToday,
+  refreshSchedule: () => refreshSchedule(API_URL),
+  cachedEntry: (slug: string, day: string | null) => readOffline<DailyEntry>(entryPath(slug, day)),
   cachedHistory: (slug: string, before: string | null) =>
     readResponse<DailyEntry[]>(historyPath(slug, before), cacheAge),
   feedback: (slug: string, day: string, signal?: AbortSignal) =>
@@ -168,7 +184,7 @@ export const api = {
   favorites: (offset = 0, signal?: AbortSignal) =>
     feedbackRequest<DailyEntry[]>(`/feedback/favorites?limit=20&offset=${offset}`, signal),
   saved: (slug: string, exclude: string[] = []) => {
-    const today = readResponse<TodayResponse>("/today", cacheAge)?.date;
+    const today = cachedToday()?.date;
     const stored = savedEntries(slug, API_URL);
     const excludedDates = new Set(exclude);
     const seenMethods = new Set(

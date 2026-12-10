@@ -303,3 +303,65 @@ it("continue sans stockage persistant disponible", async () => {
     storage.mockRestore();
   }
 });
+
+it("précharge un seul lot et ouvre le jour courant Paris et J+7 hors ligne", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-05T22:59:00Z"));
+  const days = Array.from({ length: 8 }, (_, offset) => {
+    const date = `2026-11-${String(offset + 5).padStart(2, "0")}`;
+    return {
+      date,
+      items: [{ ...today.items[0], entry: { ...entry, publication_date: date } }],
+    };
+  });
+  const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ days }) });
+  vi.stubGlobal("fetch", fetch);
+
+  await Promise.all([api.refreshSchedule(), api.refreshSchedule()]);
+  await api.refreshSchedule();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch.mock.calls[0][0]).toBe(`${scope}/api/v1/schedule`);
+  expect(api.cachedToday()?.date).toBe("2026-11-05");
+  expect(api.cachedEntry(entry.collection_slug, "2026-11-13")).toBeUndefined();
+  // Prefetched future cards are not exposed in random discovery.
+  expect(api.saved(entry.collection_slug)).toEqual([]);
+
+  fetch.mockRejectedValue(new Error("offline"));
+  vi.setSystemTime(new Date("2026-11-05T23:01:00Z"));
+  expect((await api.today()).date).toBe("2026-11-06");
+  expect((await api.entry(entry.collection_slug, null)).publication_date).toBe("2026-11-06");
+  expect((await api.entry(entry.collection_slug, "2026-11-12")).publication_date).toBe(
+    "2026-11-12",
+  );
+  await api.refreshSchedule();
+  expect(api.cachedToday()?.date).toBe("2026-11-06");
+
+  vi.setSystemTime(new Date("2026-11-12T23:01:00Z"));
+  expect(api.cachedToday()).toBeUndefined();
+  expect(api.cachedEntry(entry.collection_slug, "2026-11-12")).toBeUndefined();
+});
+
+it("ignore un lot non consécutif et n’utilise pas le cache pour masquer un 404", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-05T12:00:00Z"));
+  const days = Array.from({ length: 8 }, (_, offset) => ({
+    ...today,
+    date: `2026-11-${String(offset + 5).padStart(2, "0")}`,
+    items: [{ ...today.items[0], entry: offset === 0 ? entry : null }],
+  }));
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ days: days.toReversed() }) })
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ days }) })
+    .mockResolvedValueOnce({ ok: false, status: 404 });
+  vi.stubGlobal("fetch", fetch);
+
+  await api.refreshSchedule();
+  expect(api.cachedToday()).toBeUndefined();
+  await api.refreshSchedule();
+  expect(api.cachedToday()).toEqual(today);
+  await expect(api.entry(entry.collection_slug, entry.publication_date)).rejects.toMatchObject({
+    status: 404,
+  });
+  expect(api.cachedEntry(entry.collection_slug, "2026-11-06")).toBeUndefined();
+});

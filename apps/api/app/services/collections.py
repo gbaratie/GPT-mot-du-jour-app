@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import HTTPException
 
@@ -49,7 +49,18 @@ class CollectionService:
         return [serialize_entry(collection, entry) for entry in entries]
 
     def today(self, day: date):
-        entries = self.repository.today_entries(day)
+        return self._day(day, self.repository.collections(), self.repository.today_entries(day))
+
+    def schedule(self, day: date):
+        days = [day + timedelta(days=offset) for offset in range(8)]
+        collections = self.repository.collections()
+        by_date: dict[date, dict[int, DailyEntry]] = {current: {} for current in days}
+        for entry in self.repository.scheduled_entries(days[0], days[-1]):
+            by_date[entry.publication_date][entry.collection_id] = entry
+        return {"days": [self._day(current, collections, by_date[current]) for current in days]}
+
+    @staticmethod
+    def _day(day: date, collections, entries):
         return {
             "date": day,
             "items": [
@@ -59,6 +70,6 @@ class CollectionService:
                     if collection.id in entries
                     else None,
                 }
-                for collection in self.repository.collections()
+                for collection in collections
             ],
         }
