@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query
 
 from app.api.dependencies import get_service, get_today
-from app.schemas import CollectionRead, EntryRead, TodayRead
+from app.schemas import CollectionRead, EntryRead, ScheduleRead, TodayRead
 from app.services.collections import CollectionService
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
@@ -20,6 +20,11 @@ def collections(service: Service):
 @router.get("/today", response_model=TodayRead)
 def today(service: Service, day: Today):
     return service.today(day)
+
+
+@router.get("/schedule", response_model=ScheduleRead)
+def schedule(service: Service, day: Today):
+    return service.schedule(day)
 
 
 @router.get("/collections/{slug}", response_model=CollectionRead)

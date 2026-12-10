@@ -166,9 +166,23 @@ ou d’erreur serveur, avec un message explicite. Les erreurs 4xx ne sont pas
 masquées. Les réponses « aujourd’hui » conservent la date fournie par l’API.
 Une panne conserve les cartes déjà affichées avec une possibilité de réessayer ;
 le retour de la connexion déclenche aussi une nouvelle tentative. Les données
-persistées mal formées ou expirées sont ignorées. Il s’agit du cache des données,
-pas d’un mode PWA hors ligne du site lui-même : une première visite nécessite
-une connexion, et les fichiers du site doivent pouvoir être chargés.
+persistées mal formées ou expirées sont ignorées.
+
+`GET /api/v1/schedule` renvoie en un lot le jour courant de Paris et les sept
+jours calendaires suivants (`days`, huit objets au format de `/today`). Une
+collection sans publication pour une date est représentée avec `entry: null`.
+Le navigateur enregistre ce lot séparément du cache de découverte, au montage,
+au retour au premier plan ou à la reconnexion, avec une revalidation au plus
+toutes les quinze minutes pour le même jour. Hors ligne, la date civile de
+Paris sert à choisir une carte déjà prévue par le serveur. Le sélecteur
+« Choisir une date » ouvre les publications préchargées à leur date exacte.
+Les cartes futures ordinaires ne sont pas ajoutées au tirage aléatoire.
+
+Le build génère un service worker avec la liste et la version des fichiers
+exportés. Il conserve les routes et leurs assets statiques, même lors d’une
+réouverture hors ligne, sans intercepter les requêtes API. Les deux caches
+doivent être préparés lors d’une visite connectée ; le navigateur peut les
+effacer s’il manque de place ou si le stockage est désactivé.
 
 Après 3,5 secondes d’attente réseau, une notification refermable explique que le
 service peut redémarrer après une pause. Elle disparaît à la fin des appels lents.
@@ -224,11 +238,11 @@ et la sortie animée.
 
 ## Raccourci sur l’écran d’accueil
 
-Le raccourci s’appelle « Smart Feed » ; le site conserve le nom « Chaque jour ».
+Le site et son raccourci s’appellent « Smart Feed ».
 Son symbole généré associe un cerveau à un livre ouvert et reprend la palette du
 site. La description du raccourci inclut les méthodes d’organisation. Le manifeste statique et les icônes
 sont dans `apps/web/public/`. Le manifeste résout ses chemins relativement à son
 URL et garde un identifiant stable. Le layout préfixe ses balises de métadonnées
-avec le même `NEXT_PUBLIC_BASE_PATH` que l’export Next.js. Aucun service worker ni
-mode hors ligne n’est ajouté. Pour refaire les exports, voir le skill
+avec le même `NEXT_PUBLIC_BASE_PATH` que l’export Next.js. Pour refaire les
+exports, voir le skill
 `web-app-identity`.

@@ -1,4 +1,4 @@
-# Chaque jour · Mot du jour
+# Smart Feed
 
 Une application de découvertes quotidiennes : mots français, citations et énigmes, avec consultation par date et archives. Monorepo léger inspiré de [gb](https://github.com/gbaratie/gb) et [kahin](https://github.com/gbaratie/kahin).
 

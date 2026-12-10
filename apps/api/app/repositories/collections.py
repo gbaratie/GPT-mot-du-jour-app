@@ -81,3 +81,13 @@ class CollectionRepository:
                 select(DailyEntry).where(DailyEntry.publication_date == day)
             )
         }
+
+    def scheduled_entries(self, first: date, last: date):
+        return self.session.scalars(
+            select(DailyEntry)
+            .join(DailyCollection, DailyCollection.id == DailyEntry.collection_id)
+            .where(
+                DailyCollection.active.is_(True),
+                DailyEntry.publication_date.between(first, last),
+            )
+        ).all()

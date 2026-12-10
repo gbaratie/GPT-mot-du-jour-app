@@ -5,7 +5,7 @@ import argparse
 import json
 import re
 import time
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
@@ -61,6 +61,48 @@ def check_method_catalog(api_url: str, origin: str, slug: str):
             time.sleep(5)
 
 
+def check_schedule(api_url: str, origin: str, active: list[dict]):
+    paris = ZoneInfo("Europe/Paris")
+    expected = {}
+    for collection in active:
+        for path in (ROOT / "content" / collection["slug"]).glob("*.json"):
+            for row in json.loads(path.read_text(encoding="utf-8")):
+                expected[collection["slug"], row["publication_date"]] = row["payload"]
+
+    for attempt in range(24):
+        try:
+            before = datetime.now(paris).date()
+            body, headers = fetch(f"{api_url}/api/v1/schedule", origin)
+            after = datetime.now(paris).date()
+            days = json.loads(body)["days"]
+            assert headers.get("Access-Control-Allow-Origin") == origin, "CORS calendrier"
+            assert len(days) == 8, "Calendrier incomplet"
+            start = date.fromisoformat(days[0]["date"])
+            assert start in {before, after}, "Calendrier décalé par rapport à Paris"
+            for index, day in enumerate(days):
+                key = (start + timedelta(days=index)).isoformat()
+                assert day["date"] == key, "Dates du calendrier non consécutives"
+                items = day["items"]
+                actual = {item["collection"]["slug"]: item["entry"] for item in items}
+                assert len(items) == len(actual) == len(active), "Collections invalides"
+                assert actual.keys() == {c["slug"] for c in active}, "Collection inconnue"
+                for slug, entry in actual.items():
+                    payload = expected.get((slug, key))
+                    if payload is None:
+                        assert entry is None, f"Carte imprévue pour {slug} le {key}"
+                    else:
+                        assert entry is not None, f"Carte absente pour {slug} le {key}"
+                        assert entry["publication_date"] == key and entry["collection_slug"] == slug
+                        assert all(entry["payload"][k] == v for k, v in payload.items())
+            print("Calendrier : aujourd’hui et sept jours complets vérifiés par collection.")
+            return
+        except (URLError, TimeoutError, AssertionError, ValueError, KeyError):
+            if attempt == 23:
+                raise
+            # The API and Pages deploy independently. Wait for the new API route.
+            time.sleep(5)
+
+
 def check_api(api_url: str, origin: str):
     for attempt in range(5):
         try:
@@ -104,13 +146,17 @@ def check_api(api_url: str, origin: str):
     _, headers = fetch(f"{api_url}/api/v1/today", origin, method="OPTIONS")
     assert headers.get("Access-Control-Allow-Origin") == origin, "Prévol CORS refusé"
     print("API : santé, collections, archives, contenu, date de Paris et CORS vérifiés.")
+    check_schedule(api_url, origin, active)
 
 
 def check_web(web_url: str, origin: str):
     web_url = web_url.rstrip("/") + "/"
     body, _ = fetch(web_url, origin)
     html = body.decode("utf-8")
-    assert "Chaque jour" in html, "Page d'accueil inattendue"
+    assert "<title>Smart Feed</title>" in html, "Titre Smart Feed absent sur l’accueil"
+    worker, headers = fetch(urljoin(web_url, "sw.js"), origin)
+    assert "javascript" in headers.get("Content-Type", ""), "Service worker non servi en JavaScript"
+    assert b"addEventListener" in worker, "Service worker absent de l’export"
     manifest = json.loads((ROOT / "content/collections.json").read_text(encoding="utf-8"))
     for collection in manifest:
         if collection["active"]:
