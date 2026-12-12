@@ -32,7 +32,7 @@ jobs:
       NEXT_PUBLIC_BASE_PATH: ${{ inputs.base_path || vars.NEXT_PUBLIC_BASE_PATH || format('/{0}', github.event.repository.name) }}
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -67,7 +67,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Inspect Pages configuration
         env:
           GH_TOKEN: ${{ github.token }}
