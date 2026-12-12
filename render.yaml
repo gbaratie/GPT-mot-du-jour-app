@@ -6,7 +6,8 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    autoDeployTrigger: commit
+    # Ne redéploie qu'une fois les checks GitHub (CI) au vert.
+    autoDeployTrigger: checksPass
     buildCommand: pip install -e ./apps/api
     startCommand: sh scripts/start-api
     healthCheckPath: /health
